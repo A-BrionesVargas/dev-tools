@@ -1,0 +1,50 @@
+---
+interface Props {
+  label: string;
+  description: string;
+}
+
+const { label, description } = Astro.props;
+---
+
+<div class="privacy-badge">
+  <span class="label">{label}</span>
+  <span class="separator" aria-hidden="true">·</span>
+  <span class="description">{description}</span>
+</div>
+
+<style>
+  .privacy-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(38, 42, 49, 0.8);
+    backdrop-filter: blur(12px);
+  }
+
+  .label {
+    color: #4edea3;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.625rem;
+    line-height: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+  }
+
+  .separator {
+    color: #908fa0;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+
+  .description {
+    color: #c7c4d7;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+</style>

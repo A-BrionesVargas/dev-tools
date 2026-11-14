@@ -1,0 +1,107 @@
+export interface Tool {
+  name: string;
+  icon: string;
+  path: string;
+}
+
+export interface ToolCategory {
+  name: string;
+  tools: Tool[];
+}
+
+export const categories: ToolCategory[] = [
+  {
+    name: "JSON & Datos",
+    tools: [
+      {
+        name: "JSON Formatter & Validator",
+        icon: "data_object",
+        path: "json-formatter-validator",
+      },
+      {
+        name: "JSON to TypeScript",
+        icon: "code_blocks",
+        path: "json-to-typescript",
+      },
+      { name: "Minificador JSON", icon: "compress", path: "minificador-json" },
+      {
+        name: "Parser CSV a JSON",
+        icon: "table_chart",
+        path: "parser-csv-a-json",
+      },
+    ],
+  },
+  {
+    name: "URL & Web",
+    tools: [
+      {
+        name: "URL Encoder/Decoder",
+        icon: "link",
+        path: "url-encoder-decoder",
+      },
+      {
+        name: "URL & Query Inspector",
+        icon: "troubleshoot",
+        path: "url-parser-query-inspector",
+      },
+      { name: "Slug Generator", icon: "link_off", path: "slug-generator" },
+      {
+        name: "Base64 Encoder",
+        icon: "find_replace",
+        path: "base64-string-encoder",
+      },
+    ],
+  },
+  {
+    name: "Texto & Caracteres",
+    tools: [
+      {
+        name: "Generador Lorem Ipsum",
+        icon: "notes",
+        path: "generador-lorem-ipsum",
+      },
+      {
+        name: "Contador de caracteres",
+        icon: "pin",
+        path: "contador-de-caracteres-y-palabras",
+      },
+      { name: "Conversor Case", icon: "text_fields", path: "conversor-case" },
+      {
+        name: "Generador UUID/Hash",
+        icon: "fingerprint",
+        path: "generador-de-uuid-hash",
+      },
+    ],
+  },
+  {
+    name: "Cripto & Seguridad",
+    tools: [
+      {
+        name: "Bcrypt Hash Checker",
+        icon: "lock_reset",
+        path: "bcrypt-hash-checker",
+      },
+      {
+        name: "Contraseñas Seguras",
+        icon: "password",
+        path: "generador-de-contrasenas-seguras",
+      },
+      { name: "JWT Debugger", icon: "token", path: "jwt-debugger" },
+    ],
+  },
+  {
+    name: "Color & CSS",
+    tools: [
+      {
+        name: "CSS Gradient Generator",
+        icon: "gradient",
+        path: "css-gradient-generator",
+      },
+      {
+        name: "Conversor HEX/RGB/HSL",
+        icon: "palette",
+        path: "conversor-hex-rgb-hsl",
+      },
+    ],
+  },
+];

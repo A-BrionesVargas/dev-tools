@@ -1,0 +1,89 @@
+---
+import MaterialIcon from "./MaterialIcon.astro";
+import type { ToolCategory } from "../utils/tools";
+
+interface Props {
+  category: ToolCategory;
+}
+const { category } = Astro.props;
+---
+
+<section class="category" data-tool-category>
+  <h2 class="heading">
+    <span>{category.name}</span><span class="count"
+      >{category.tools.length}</span
+    >
+  </h2>
+  <ul>
+    {
+      category.tools.map((tool) => (
+        <li data-tool-item data-search={tool.name.toLowerCase()}>
+          <a href={`#${tool.path}`} title={tool.name}>
+            <MaterialIcon name={tool.icon} size={16} />
+            <span class="sidebar-label">{tool.name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .heading {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 0.35rem;
+    padding: 0 0.5rem;
+    color: #908fa0;
+    font:
+      600 0.625rem/0.875rem "JetBrains Mono",
+      monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .count {
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.75rem;
+    background: #262a31;
+    color: #c7c4d7;
+    font:
+      600 0.625rem/0.875rem "JetBrains Mono",
+      monospace;
+    letter-spacing: 0.05em;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.375rem;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.25rem;
+    color: #c7c4d7;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    text-decoration: none;
+  }
+  a:hover {
+    background: #262a31;
+    color: #dfe2eb;
+  }
+  .sidebar-label {
+    overflow-wrap: anywhere;
+  }
+  :global(body.sidebar-collapsed) .heading {
+    display: none;
+  }
+  :global(body.sidebar-collapsed) .sidebar-label {
+    display: none;
+  }
+  :global(body.sidebar-collapsed) ul {
+    padding: 0;
+  }
+  :global(body.sidebar-collapsed) a {
+    justify-content: center;
+  }
+</style>

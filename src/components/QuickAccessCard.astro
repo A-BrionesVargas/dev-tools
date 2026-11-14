@@ -1,0 +1,109 @@
+---
+import MaterialIcon from "./MaterialIcon.astro";
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  icon: string;
+  accent?: "primary" | "secondary" | "tertiary";
+}
+
+const { href, title, description, icon, accent = "primary" } = Astro.props;
+---
+
+<a class:list={["quick-access-card", accent]} href={href}>
+  <span class="icon-container"><MaterialIcon name={icon} /></span>
+  <span class="content">
+    <span class="title">{title}</span>
+    <span class="description">{description}</span>
+  </span>
+</a>
+
+<style>
+  .quick-access-card {
+    --accent: #c0c1ff;
+    --accent-background: rgba(128, 131, 255, 0.2);
+    --accent-hover: rgba(128, 131, 255, 0.3);
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    background: #181c22;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .secondary {
+    --accent: #4edea3;
+    --accent-background: rgba(0, 165, 114, 0.2);
+    --accent-hover: rgba(0, 165, 114, 0.3);
+  }
+
+  .tertiary {
+    --accent: #7bd0ff;
+    --accent-background: rgba(0, 155, 209, 0.2);
+    --accent-hover: rgba(0, 155, 209, 0.3);
+  }
+
+  .quick-access-card:hover {
+    background: #262a31;
+  }
+
+  .quick-access-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .icon-container {
+    display: flex;
+    flex: 0 0 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    background: var(--accent-background);
+    color: var(--accent);
+  }
+
+  .quick-access-card:hover .icon-container {
+    background: var(--accent-hover);
+  }
+
+  .content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .title,
+  .description {
+    display: block;
+  }
+
+  .title {
+    color: #dfe2eb;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  .description {
+    color: #908fa0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.625rem;
+    line-height: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quick-access-card {
+      transition: none;
+    }
+  }
+</style>
