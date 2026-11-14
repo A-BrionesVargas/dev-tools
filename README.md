@@ -1,0 +1,46 @@
+# Dev Tools
+
+A collection of utility tools for developers, available on a fast, simple and distraction-free website.
+
+## Motivation
+
+Day to day, developers constantly rely on small but frequently used utilities: formatting a JSON, generating a UUID, creating placeholder text, generating random characters, and so on. These tools are usually scattered across countless websites full of ads, distractions, or unnecessary usage limits.
+
+**Dev Tools** was born to bring all those utilities together in a single place: a lightweight, straight-to-the-point website where every tool is just one click away.
+
+The project is designed to grow continuously: the idea is to keep adding new tools over time, turning it into a complete toolbox for daily development work.
+
+## Tech Stack
+
+This project is built with [Astro](https://astro.build), which makes it possible to generate a fast, lightweight static site — perfect for this kind of tool.
+
+## Project Structure
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+- `src/pages/`: contains the site's pages. Each `.astro` or `.md` file is exposed as a route based on its file name.
+- `public/`: static assets such as images or fonts.
+
+## Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                                |
+| :------------------------ | :---------------------------------------------------- |
+| `npm install`             | Installs dependencies                                 |
+| `npm run dev`             | Starts local dev server at `localhost:4321`           |
+| `npm run build`           | Build your production site to `./dist/`               |
+| `npm run preview`         | Preview your build locally, before deploying          |
+| `npm run astro ...`       | Run CLI commands like `astro add`                     |
+
+
+## License
+
+This project is open source and licensed under the [MIT License](LICENSE). Feel free to copy, modify and use it in your own projects.
