@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { formatJson } from "../src/utils/jsonFormatter.ts";
+import { formatJson } from "../src/utils/json-and-data/jsonFormatter.ts";
 
 describe("formatJson", () => {
   it("formats valid JSON", () => {

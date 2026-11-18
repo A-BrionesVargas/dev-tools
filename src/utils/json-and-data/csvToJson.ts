@@ -5,8 +5,10 @@ export function csvToJson(
   try {
     if (![",", ";", "\t"].includes(delimiter))
       throw new Error("Separador no válido.");
+
     const text = input.replace(/^\uFEFF/, "");
     if (!text.trim()) throw new Error("Ingresá contenido CSV.");
+
     const rows: string[][] = [];
     let row: string[] = [];
     let field = "";
@@ -17,12 +19,14 @@ export function csvToJson(
       field = "";
       state = "start";
     };
+
     const endRow = () => {
       endField();
       rows.push(row);
       row = [];
       endedRow = true;
     };
+
     for (let i = 0; i < text.length; i++) {
       const char = text[i];
       endedRow = false;
@@ -50,6 +54,7 @@ export function csvToJson(
         state = "unquoted";
       }
     }
+
     if (state === "quoted")
       throw new Error("Hay un campo entre comillas sin cerrar.");
     if (!endedRow) endRow();

@@ -1,4 +1,7 @@
-import { jsonToTypes, type Language } from "../../utils/jsonToTypes";
+import {
+  jsonToTypes,
+  type Language,
+} from "../../../utils/json-and-data/jsonToTypes";
 
 const input = document.querySelector<HTMLTextAreaElement>("#types-input");
 const output = document.querySelector<HTMLTextAreaElement>("#types-output");
@@ -8,6 +11,7 @@ const clear = document.querySelector<HTMLButtonElement>("[data-types-clear]");
 const convert = document.querySelector<HTMLButtonElement>(
   "[data-types-convert]",
 );
+
 if (!input || !output || !language || !status || !clear || !convert)
   throw new Error("JSON to types elements not found");
 
@@ -19,12 +23,14 @@ convert.addEventListener("click", () => {
     ? "Tipos generados"
     : `JSON inválido: ${result.error}`;
 });
+
 for (const element of [input, language])
   element.addEventListener("input", () => {
     output.value = "";
     status.textContent = "";
     delete status.dataset.error;
   });
+
 clear.addEventListener("click", () => {
   input.value = "";
   output.value = "";

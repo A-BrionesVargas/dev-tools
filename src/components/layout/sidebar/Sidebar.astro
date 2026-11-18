@@ -1,7 +1,7 @@
 ---
-import MaterialIcon from "./MaterialIcon.astro";
+import MaterialIcon from "../../shared/MaterialIcon.astro";
 import SidebarCategory from "./SidebarCategory.astro";
-import { categories } from "../utils/tools";
+import { categories } from "../../../utils/tools";
 
 const total = categories.reduce(
   (count, category) => count + category.tools.length,

@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Sidebar from "../components/Sidebar.astro";
-import PageHeader from "../components/PageHeader.astro";
-import HeroSection from "../components/HeroSection.astro";
-import JsonFormatter from "../components/JsonFormatter.astro";
-import JsonToTypes from "../components/JsonToTypes.astro";
-import CsvToJson from "../components/CsvToJson.astro";
+import Sidebar from "../components/layout/sidebar/Sidebar.astro";
+import PageHeader from "../components/layout/PageHeader.astro";
+import HeroSection from "../components/home/HeroSection.astro";
+import JsonFormatter from "../components/tools/json-and-data/JsonFormatter.astro";
+import JsonToTypes from "../components/tools/json-and-data/JsonToTypes.astro";
+import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
 ---
 
 <BaseLayout
@@ -29,7 +29,7 @@ import CsvToJson from "../components/CsvToJson.astro";
   import "../scripts/sidebar";
   import "../scripts/toolSearch";
   import "../scripts/viewNavigation";
-  import "../scripts/tools/json-formatter";
-  import "../scripts/tools/json-to-types";
-  import "../scripts/tools/csv-to-json";
+  import "../scripts/tools/json-and-data/json-formatter";
+  import "../scripts/tools/json-and-data/json-to-types";
+  import "../scripts/tools/json-and-data/csv-to-json";
 </script>

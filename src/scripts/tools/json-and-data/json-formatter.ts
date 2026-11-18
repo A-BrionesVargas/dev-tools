@@ -1,4 +1,4 @@
-import { formatJson } from "../../utils/jsonFormatter";
+import { formatJson } from "../../../utils/json-and-data/jsonFormatter";
 
 const input = document.querySelector<HTMLTextAreaElement>("#json-input");
 const output = document.querySelector<HTMLTextAreaElement>("#json-output");

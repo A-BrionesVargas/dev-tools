@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { jsonToTypes } from "../src/utils/jsonToTypes.ts";
+import { jsonToTypes } from "../src/utils/json-and-data/jsonToTypes.ts";
 
 describe("jsonToTypes", () => {
   it("infers nested arrays, optional fields and unions in TypeScript", () => {

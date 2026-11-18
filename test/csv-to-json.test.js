@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { csvToJson } from "../src/utils/csvToJson.ts";
+import { csvToJson } from "../src/utils/json-and-data/csvToJson.ts";
 
 describe("csvToJson", () => {
   it("converts rows preserving text, empty values and leading zeros", () => {
