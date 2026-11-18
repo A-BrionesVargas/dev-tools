@@ -11,7 +11,19 @@ const slug = document.querySelector<HTMLElement>("[data-slug-view]");
 
 const base64 = document.querySelector<HTMLElement>("[data-base64-view]");
 
-if (!home || !json || !types || !csv || !url || !inspector || !slug || !base64)
+const lorem = document.querySelector<HTMLElement>("[data-lorem-view]");
+
+if (
+  !lorem ||
+  !home ||
+  !json ||
+  !types ||
+  !csv ||
+  !url ||
+  !inspector ||
+  !slug ||
+  !base64
+)
   throw new Error("Page views not found");
 
 const updateView = (): void => {
@@ -22,6 +34,7 @@ const updateView = (): void => {
   const showUrl = hash === "#url-encoder-decoder";
   const showInspector = hash === "#url-parser-query-inspector";
   const showSlug = hash === "#slug-generator";
+  const showLorem = hash === "#generador-lorem-ipsum";
   const showBase64 = hash === "#base64-string-encoder";
   home.hidden =
     showJson ||
@@ -30,7 +43,8 @@ const updateView = (): void => {
     showUrl ||
     showInspector ||
     showSlug ||
-    showBase64;
+    showBase64 ||
+    showLorem;
   json.hidden = !showJson;
   types.hidden = !showTypes;
   csv.hidden = !showCsv;
@@ -38,6 +52,7 @@ const updateView = (): void => {
   inspector.hidden = !showInspector;
   slug.hidden = !showSlug;
   base64.hidden = !showBase64;
+  lorem.hidden = !showLorem;
 };
 
 window.addEventListener("hashchange", updateView);
