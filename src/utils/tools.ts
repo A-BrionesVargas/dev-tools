@@ -19,11 +19,10 @@ export const categories: ToolCategory[] = [
         path: "json-formatter-validator",
       },
       {
-        name: "JSON to TypeScript",
+        name: "JSON a tipos",
         icon: "code_blocks",
-        path: "json-to-typescript",
+        path: "json-a-tipos",
       },
-      { name: "Minificador JSON", icon: "compress", path: "minificador-json" },
       {
         name: "Parser CSV a JSON",
         icon: "table_chart",

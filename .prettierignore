@@ -4,3 +4,12 @@ node_modules
 package-lock.json
 bun.lock
 .opencode
+.vscode
+astro.config.mjs
+commitlint.config.js
+eslint.config.js
+opencode.json
+package.json
+prettier.config.mjs
+README.md
+tsconfig.json
