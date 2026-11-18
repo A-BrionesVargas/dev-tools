@@ -19,7 +19,10 @@ const caseView = document.querySelector<HTMLElement>("[data-case-view]");
 
 const uuid = document.querySelector<HTMLElement>("[data-uuid-view]");
 
+const password = document.querySelector<HTMLElement>("[data-password-view]");
+
 if (
+  !password ||
   !uuid ||
   !caseView ||
   !counter ||
@@ -43,6 +46,7 @@ const updateView = (): void => {
   const showUrl = hash === "#url-encoder-decoder";
   const showInspector = hash === "#url-parser-query-inspector";
   const showSlug = hash === "#slug-generator";
+  const showPassword = hash === "#generador-de-contrasenas-seguras";
   const showUuid = hash === "#generador-de-uuid-hash";
   const showCase = hash === "#conversor-case";
   const showCounter = hash === "#contador-de-caracteres-y-palabras";
@@ -59,7 +63,8 @@ const updateView = (): void => {
     showLorem ||
     showCounter ||
     showCase ||
-    showUuid;
+    showUuid ||
+    showPassword;
   json.hidden = !showJson;
   types.hidden = !showTypes;
   csv.hidden = !showCsv;
@@ -71,6 +76,7 @@ const updateView = (): void => {
   counter.hidden = !showCounter;
   caseView.hidden = !showCase;
   uuid.hidden = !showUuid;
+  password.hidden = !showPassword;
 };
 
 window.addEventListener("hashchange", updateView);
