@@ -20,13 +20,34 @@ This project is built with [Astro](https://astro.build), which makes it possible
 /
 ├── public/
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── home/
+│   │   ├── layout/
+│   │   │   └── sidebar/
+│   │   ├── shared/
+│   │   └── tools/
+│   │       ├── json-and-data/
+│   │       └── shared/
+│   ├── layouts/
+│   ├── pages/
+│   ├── scripts/
+│   │   └── tools/
+│   │       └── json-and-data/
+│   ├── styles/
+│   └── utils/
+│       └── json-and-data/
+├── test/
 └── package.json
 ```
 
-- `src/pages/`: contains the site's pages. Each `.astro` or `.md` file is exposed as a route based on its file name.
 - `public/`: static assets such as images or fonts.
+- `src/components/`: Astro components grouped by their role. Tool components are grouped by category, with shared tool components in `tools/shared/`.
+- `src/layouts/`: reusable page layouts.
+- `src/pages/`: contains the site's pages. Each `.astro` or `.md` file is exposed as a route based on its file name.
+- `src/scripts/`: client-side behavior; tool-specific scripts are grouped by category under `tools/`.
+- `src/styles/`: global and application shell styles.
+- `src/utils/`: shared data and utility functions; tool-specific utilities are grouped by category.
+- `test/`: automated tests for the project's tools and commit message rules.
 
 ## Commands
 
