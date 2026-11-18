@@ -14,12 +14,12 @@ for (const [button, transform] of [
   button.addEventListener("click", () => {
     try {
       output.value = transform(input.value);
-      status.textContent = "Conversi�n completada";
+      status.textContent = "Conversión completada";
       delete status.dataset.error;
     } catch {
       output.value = "";
       status.textContent =
-        "La entrada contiene caracteres o secuencias inv�lidas";
+        "La entrada contiene caracteres o secuencias inválidas";
       status.dataset.error = "true";
     }
   });

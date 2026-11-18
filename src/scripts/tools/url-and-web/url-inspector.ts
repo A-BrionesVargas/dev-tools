@@ -12,7 +12,7 @@ run.addEventListener("click", () => {
     delete status.dataset.error;
   } catch {
     output.value = "";
-    status.textContent = "Ingres� una URL absoluta v�lida";
+    status.textContent = "Ingresá una URL absoluta válida";
     status.dataset.error = "true";
   }
 });

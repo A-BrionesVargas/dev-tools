@@ -5,6 +5,7 @@ import PageHeader from "../components/layout/PageHeader.astro";
 import HeroSection from "../components/home/HeroSection.astro";
 import JsonFormatter from "../components/tools/json-and-data/JsonFormatter.astro";
 import JsonToTypes from "../components/tools/json-and-data/JsonToTypes.astro";
+import SlugGenerator from "../components/tools/url-and-web/SlugGenerator.astro";
 import UrlInspector from "../components/tools/url-and-web/UrlInspector.astro";
 import UrlEncoder from "../components/tools/url-and-web/UrlEncoder.astro";
 import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
@@ -25,6 +26,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
       <div data-csv-view hidden><CsvToJson /></div>
       <div data-url-view hidden><UrlEncoder /></div>
       <div data-inspector-view hidden><UrlInspector /></div>
+      <div data-slug-view hidden><SlugGenerator /></div>
     </main>
   </div>
 </BaseLayout>
@@ -32,6 +34,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
 <script>
   import "../scripts/tools/url-and-web/url-encoder";
   import "../scripts/tools/url-and-web/url-inspector";
+  import "../scripts/tools/url-and-web/slug-generator";
   import "../scripts/sidebar";
   import "../scripts/toolSearch";
   import "../scripts/viewNavigation";

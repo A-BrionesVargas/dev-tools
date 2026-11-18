@@ -4,7 +4,7 @@ import { encodeUrl, decodeUrl } from "../src/utils/url-and-web/urlEncoder.ts";
 
 describe("URL encoding", () => {
   it("encodes reserved characters and Unicode and decodes them", () => {
-    const value = "hola mundo/�qu�? & caf�";
+    const value = "hola mundo/¿qué? & café";
     assert.equal(
       encodeUrl(value),
       "hola%20mundo%2F%C2%BFqu%C3%A9%3F%20%26%20caf%C3%A9",
