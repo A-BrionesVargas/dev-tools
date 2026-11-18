@@ -27,7 +27,10 @@ const jwt = document.querySelector<HTMLElement>("[data-jwt-view]");
 
 const gradient = document.querySelector<HTMLElement>("[data-gradient-view]");
 
+const color = document.querySelector<HTMLElement>("[data-color-view]");
+
 if (
+  !color ||
   !gradient ||
   !jwt ||
   !bcrypt ||
@@ -55,6 +58,7 @@ const updateView = (): void => {
   const showUrl = hash === "#url-encoder-decoder";
   const showInspector = hash === "#url-parser-query-inspector";
   const showSlug = hash === "#slug-generator";
+  const showColor = hash === "#conversor-hex-rgb-hsl";
   const showGradient = hash === "#css-gradient-generator";
   const showJwt = hash === "#jwt-debugger";
   const showBcrypt = hash === "#bcrypt-hash-checker";
@@ -79,7 +83,8 @@ const updateView = (): void => {
     showPassword ||
     showBcrypt ||
     showJwt ||
-    showGradient;
+    showGradient ||
+    showColor;
   json.hidden = !showJson;
   types.hidden = !showTypes;
   csv.hidden = !showCsv;
@@ -95,6 +100,7 @@ const updateView = (): void => {
   bcrypt.hidden = !showBcrypt;
   jwt.hidden = !showJwt;
   gradient.hidden = !showGradient;
+  color.hidden = !showColor;
 };
 
 window.addEventListener("hashchange", updateView);
