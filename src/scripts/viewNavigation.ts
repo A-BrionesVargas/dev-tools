@@ -5,7 +5,9 @@ const csv = document.querySelector<HTMLElement>("[data-csv-view]");
 
 const url = document.querySelector<HTMLElement>("[data-url-view]");
 
-if (!home || !json || !types || !csv || !url)
+const inspector = document.querySelector<HTMLElement>("[data-inspector-view]");
+
+if (!home || !json || !types || !csv || !url || !inspector)
   throw new Error("Page views not found");
 
 const updateView = (): void => {
@@ -14,11 +16,13 @@ const updateView = (): void => {
   const showTypes = hash === "#json-a-tipos" || hash === "#json-to-typescript";
   const showCsv = hash === "#parser-csv-a-json";
   const showUrl = hash === "#url-encoder-decoder";
-  home.hidden = showJson || showTypes || showCsv || showUrl;
+  const showInspector = hash === "#url-parser-query-inspector";
+  home.hidden = showJson || showTypes || showCsv || showUrl || showInspector;
   json.hidden = !showJson;
   types.hidden = !showTypes;
   csv.hidden = !showCsv;
   url.hidden = !showUrl;
+  inspector.hidden = !showInspector;
 };
 
 window.addEventListener("hashchange", updateView);
