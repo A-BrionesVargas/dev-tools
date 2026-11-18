@@ -32,6 +32,12 @@ const updateSidebar = (): void => {
   });
 };
 
+export const openSidebar = (): void => {
+  if (mobileViewport.matches) document.body.classList.add("sidebar-open");
+  else desktopCollapsed = false;
+  updateSidebar();
+};
+
 const closeMobileSidebar = (restoreFocus = false): void => {
   document.body.classList.remove("sidebar-open");
   updateSidebar();

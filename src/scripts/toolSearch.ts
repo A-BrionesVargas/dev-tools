@@ -1,3 +1,5 @@
+import { openSidebar } from "./sidebar";
+
 const inputs =
   document.querySelectorAll<HTMLInputElement>("[data-tool-search]");
 const items = document.querySelectorAll<HTMLElement>("[data-tool-item]");
@@ -28,8 +30,13 @@ inputs.forEach((input) =>
 window.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
+    const home = document.querySelector<HTMLElement>("[data-home-view]");
+    const isHome = home && !home.hidden;
+    if (!isHome) openSidebar();
     const input = document.querySelector<HTMLInputElement>(
-      ".hero-container [data-tool-search]",
+      isHome
+        ? ".hero-container [data-tool-search]"
+        : "#sidebar [data-tool-search]",
     );
     input?.focus();
     input?.select();
