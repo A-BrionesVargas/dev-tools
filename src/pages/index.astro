@@ -1,4 +1,5 @@
 ---
+import GradientGenerator from "../components/tools/color-and-css/GradientGenerator.astro";
 import JwtDebugger from "../components/tools/crypto-and-security/JwtDebugger.astro";
 import BcryptChecker from "../components/tools/crypto-and-security/BcryptChecker.astro";
 import PasswordGenerator from "../components/tools/crypto-and-security/PasswordGenerator.astro";
@@ -43,6 +44,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
       <div data-password-view hidden><PasswordGenerator /></div>
       <div data-bcrypt-view hidden><BcryptChecker /></div>
       <div data-jwt-view hidden><JwtDebugger /></div>
+      <div data-gradient-view hidden><GradientGenerator /></div>
     </main>
   </div>
 </BaseLayout>
@@ -56,6 +58,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
   import "../scripts/tools/text-and-characters/case-converter";
   import "../scripts/tools/text-and-characters/text-counter";
   import "../scripts/tools/text-and-characters/lorem-ipsum";
+  import "../scripts/tools/color-and-css/gradient-generator";
   import "../scripts/tools/crypto-and-security/jwt-debugger";
   import "../scripts/tools/crypto-and-security/bcrypt-checker";
   import "../scripts/tools/crypto-and-security/password-generator";
