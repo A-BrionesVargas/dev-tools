@@ -7,6 +7,7 @@ interface Props {
   placeholder: string;
   readonly?: boolean;
   compact?: boolean;
+  short?: boolean;
   testId?: string;
   clearAttribute?:
     | "data-json-clear"
@@ -32,6 +33,7 @@ const {
   placeholder,
   readonly = false,
   compact = false,
+  short = false,
   testId,
   clearAttribute,
   clearLabel = "Limpiar entrada y resultado",
@@ -40,7 +42,7 @@ const {
 
 <div class="editor-pane">
   <label for={id}>{label}</label>
-  <div class:list={["textarea-wrapper", { compact }]}>
+  <div class:list={["textarea-wrapper", { compact, short }]}>
     <textarea
       id={id}
       data-testid={testId}
@@ -107,6 +109,10 @@ const {
     height: clamp(16rem, calc(100dvh - 25rem), 28rem);
     min-height: 16rem;
   }
+  .short textarea {
+    height: 7rem;
+    min-height: 7rem;
+  }
   .textarea-actions {
     position: absolute;
     top: 0.5rem;
@@ -135,6 +141,10 @@ const {
     .compact textarea {
       height: 18rem;
       min-height: 18rem;
+    }
+    .short textarea {
+      height: 7rem;
+      min-height: 7rem;
     }
   }
 </style>
