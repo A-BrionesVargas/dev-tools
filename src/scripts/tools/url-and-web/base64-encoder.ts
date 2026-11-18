@@ -9,7 +9,8 @@ const encode = document.querySelector<HTMLButtonElement>(
 const decode = document.querySelector<HTMLButtonElement>(
   "[data-base64-decode]",
 );
-if (!input || !output || !status || !encode || !decode)
+const clear = document.querySelector<HTMLButtonElement>("[data-base64-clear]");
+if (!input || !output || !status || !encode || !decode || !clear)
   throw new Error("Base64 encoder elements not found");
 for (const [button, transform] of [
   [encode, encodeBase64],
@@ -32,4 +33,12 @@ input.addEventListener("input", () => {
   output.value = "";
   status.textContent = "";
   delete status.dataset.error;
+});
+
+clear.addEventListener("click", () => {
+  input.value = "";
+  output.value = "";
+  status.textContent = "";
+  delete status.dataset.error;
+  input.focus();
 });

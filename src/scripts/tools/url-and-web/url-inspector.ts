@@ -3,7 +3,10 @@ const input = document.querySelector<HTMLTextAreaElement>("#inspector-input");
 const output = document.querySelector<HTMLTextAreaElement>("#inspector-output");
 const status = document.querySelector<HTMLElement>("[data-inspector-status]");
 const run = document.querySelector<HTMLButtonElement>("[data-inspector-run]");
-if (!input || !output || !status || !run)
+const clear = document.querySelector<HTMLButtonElement>(
+  "[data-inspector-clear]",
+);
+if (!input || !output || !status || !run || !clear)
   throw new Error("URL inspector elements not found");
 run.addEventListener("click", () => {
   try {
@@ -20,4 +23,12 @@ input.addEventListener("input", () => {
   output.value = "";
   status.textContent = "";
   delete status.dataset.error;
+});
+
+clear.addEventListener("click", () => {
+  input.value = "";
+  output.value = "";
+  status.textContent = "";
+  delete status.dataset.error;
+  input.focus();
 });

@@ -5,7 +5,8 @@ const output = document.querySelector<HTMLTextAreaElement>("#url-output");
 const status = document.querySelector<HTMLElement>("[data-url-status]");
 const encode = document.querySelector<HTMLButtonElement>("[data-url-encode]");
 const decode = document.querySelector<HTMLButtonElement>("[data-url-decode]");
-if (!input || !output || !status || !encode || !decode)
+const clear = document.querySelector<HTMLButtonElement>("[data-url-clear]");
+if (!input || !output || !status || !encode || !decode || !clear)
   throw new Error("URL encoder elements not found");
 for (const [button, transform] of [
   [encode, encodeUrl],
@@ -28,4 +29,12 @@ input.addEventListener("input", () => {
   output.value = "";
   status.textContent = "";
   delete status.dataset.error;
+});
+
+clear.addEventListener("click", () => {
+  input.value = "";
+  output.value = "";
+  status.textContent = "";
+  delete status.dataset.error;
+  input.focus();
 });

@@ -8,7 +8,14 @@ interface Props {
   readonly?: boolean;
   compact?: boolean;
   testId?: string;
-  clearAttribute?: "data-json-clear" | "data-types-clear" | "data-csv-clear";
+  clearAttribute?:
+    | "data-json-clear"
+    | "data-types-clear"
+    | "data-csv-clear"
+    | "data-url-clear"
+    | "data-inspector-clear"
+    | "data-slug-clear"
+    | "data-base64-clear";
 }
 
 const {
