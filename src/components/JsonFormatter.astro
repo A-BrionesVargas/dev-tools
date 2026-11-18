@@ -1,5 +1,6 @@
 ---
 import ToolHeading from "./ToolHeading.astro";
+import EditorTextarea from "./EditorTextarea.astro";
 ---
 
 <section class="tool" aria-labelledby="json-title">
@@ -17,27 +18,23 @@ import ToolHeading from "./ToolHeading.astro";
       <button type="button" class="secondary" data-json-action="minify"
         >Minificar</button
       >
-      <button type="button" class="secondary" data-json-clear>Limpiar</button>
     </div>
     <p class="status" role="status" aria-live="polite" data-json-status></p>
     <div class="editor-grid">
-      <div class="editor-pane">
-        <label for="json-input">Entrada JSON</label>
-        <textarea
-          id="json-input"
-          data-testid="json-input"
-          spellcheck="false"
-          placeholder='{"nombre": "DevTOOLS"}'></textarea>
-      </div>
-      <div class="editor-pane">
-        <label for="json-output">Resultado</label>
-        <textarea
-          id="json-output"
-          data-testid="json-output"
-          readonly
-          spellcheck="false"
-          placeholder="El resultado aparecerá acá"></textarea>
-      </div>
+      <EditorTextarea
+        id="json-input"
+        label="Entrada JSON"
+        testId="json-input"
+        clearAttribute="data-json-clear"
+        placeholder={'{"nombre": "DevTOOLS"}'}
+      />
+      <EditorTextarea
+        id="json-output"
+        label="Resultado"
+        testId="json-output"
+        readonly
+        placeholder="El resultado aparecerá acá"
+      />
     </div>
   </div>
 </section>
@@ -60,29 +57,6 @@ import ToolHeading from "./ToolHeading.astro";
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-  }
-  .editor-pane {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  label {
-    color: #dfe2eb;
-    font-weight: 600;
-  }
-  textarea {
-    width: 100%;
-    min-height: 28rem;
-    resize: vertical;
-    padding: 1rem;
-    border: 1px solid #464554;
-    border-radius: 0.25rem;
-    background: #0a0e14;
-    color: #dfe2eb;
-    font:
-      0.875rem/1.5 "JetBrains Mono",
-      monospace;
   }
   .actions {
     display: flex;
@@ -121,9 +95,6 @@ import ToolHeading from "./ToolHeading.astro";
   @media (max-width: 900px) {
     .editor-grid {
       grid-template-columns: 1fr;
-    }
-    textarea {
-      min-height: 18rem;
     }
   }
   @media (max-width: 639px) {

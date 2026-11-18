@@ -8,8 +8,7 @@ const clear = document.querySelector<HTMLButtonElement>("[data-types-clear]");
 const convert = document.querySelector<HTMLButtonElement>(
   "[data-types-convert]",
 );
-const copy = document.querySelector<HTMLButtonElement>("[data-types-copy]");
-if (!input || !output || !language || !status || !clear || !convert || !copy)
+if (!input || !output || !language || !status || !clear || !convert)
   throw new Error("JSON to types elements not found");
 
 convert.addEventListener("click", () => {
@@ -32,15 +31,4 @@ clear.addEventListener("click", () => {
   status.textContent = "";
   delete status.dataset.error;
   input.focus();
-});
-copy.addEventListener("click", async () => {
-  if (!output.value) return;
-  try {
-    await navigator.clipboard.writeText(output.value);
-    status.textContent = "Resultado copiado";
-    delete status.dataset.error;
-  } catch {
-    status.textContent = "No se pudo copiar el resultado";
-    status.dataset.error = "true";
-  }
 });

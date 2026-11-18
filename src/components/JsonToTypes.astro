@@ -1,5 +1,6 @@
 ---
 import ToolHeading from "./ToolHeading.astro";
+import EditorTextarea from "./EditorTextarea.astro";
 ---
 
 <section class="tool" aria-labelledby="types-title">
@@ -22,30 +23,25 @@ import ToolHeading from "./ToolHeading.astro";
       <div class="actions">
         <button type="button" class="primary" data-types-convert
           >Generar tipos</button
-        ><button type="button" class="secondary" data-types-copy
-          >Copiar resultado</button
-        >
-        <button type="button" class="secondary" data-types-clear>Limpiar</button
         >
       </div>
     </div>
     <p class="status" role="status" aria-live="polite" data-types-status></p>
     <div class="editor-grid">
-      <div class="editor-pane">
-        <label for="types-input">Entrada JSON</label>
-        <textarea
-          id="types-input"
-          spellcheck="false"
-          placeholder='{"nombre": "DevTOOLS"}'></textarea>
-      </div>
-      <div class="editor-pane">
-        <label for="types-output">Resultado</label>
-        <textarea
-          id="types-output"
-          readonly
-          spellcheck="false"
-          placeholder="El resultado aparecerá acá"></textarea>
-      </div>
+      <EditorTextarea
+        id="types-input"
+        label="Entrada JSON"
+        clearAttribute="data-types-clear"
+        compact
+        placeholder={'{"nombre": "DevTOOLS"}'}
+      />
+      <EditorTextarea
+        id="types-output"
+        label="Resultado"
+        readonly
+        compact
+        placeholder="El resultado aparecerá acá"
+      />
     </div>
   </div>
 </section>
@@ -79,17 +75,10 @@ import ToolHeading from "./ToolHeading.astro";
     flex-direction: column;
     gap: 0.375rem;
   }
-  .editor-pane {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
   label {
     color: #dfe2eb;
     font-weight: 600;
   }
-  textarea,
   select {
     width: 100%;
     padding: 1rem;
@@ -100,11 +89,6 @@ import ToolHeading from "./ToolHeading.astro";
     font:
       0.875rem/1.5 "JetBrains Mono",
       monospace;
-  }
-  textarea {
-    height: clamp(16rem, calc(100dvh - 25rem), 28rem);
-    min-height: 16rem;
-    resize: vertical;
   }
   select {
     min-width: 12rem;
@@ -150,10 +134,6 @@ import ToolHeading from "./ToolHeading.astro";
   @media (max-width: 900px) {
     .editor-grid {
       grid-template-columns: 1fr;
-    }
-    textarea {
-      height: 18rem;
-      min-height: 18rem;
     }
   }
   @media (max-width: 639px) {
