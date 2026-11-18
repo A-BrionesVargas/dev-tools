@@ -13,3 +13,4 @@ package.json
 prettier.config.mjs
 README.md
 tsconfig.json
+.github
