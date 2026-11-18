@@ -1,4 +1,5 @@
 ---
+import TextCounter from "../components/tools/text-and-characters/TextCounter.astro";
 import LoremIpsum from "../components/tools/text-and-characters/LoremIpsum.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Sidebar from "../components/layout/sidebar/Sidebar.astro";
@@ -31,6 +32,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
       <div data-slug-view hidden><SlugGenerator /></div>
       <div data-base64-view hidden><Base64Encoder /></div>
       <div data-lorem-view hidden><LoremIpsum /></div>
+      <div data-counter-view hidden><TextCounter /></div>
     </main>
   </div>
 </BaseLayout>
@@ -40,6 +42,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
   import "../scripts/tools/url-and-web/url-inspector";
   import "../scripts/tools/url-and-web/slug-generator";
   import "../scripts/tools/url-and-web/base64-encoder";
+  import "../scripts/tools/text-and-characters/text-counter";
   import "../scripts/tools/text-and-characters/lorem-ipsum";
   import "../scripts/sidebar";
   import "../scripts/toolSearch";

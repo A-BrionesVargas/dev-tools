@@ -1,0 +1,61 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+---
+
+<section class="tool" aria-labelledby="counter-title">
+  <ToolHeading
+    id="counter-title"
+    category="Texto & Caracteres"
+    title="Contador de caracteres"
+    description="Contá caracteres, palabras y líneas mientras escribís."
+  />
+  <div class="editor">
+    <p role="status" aria-live="polite" data-counter-status>
+      Caracteres: 0 · Sin espacios: 0 · Palabras: 0 · Líneas: 0
+    </p>
+    <EditorTextarea
+      id="counter-input"
+      label="Texto"
+      placeholder="Escribí el texto"
+      compact
+    />
+    <button type="button" data-counter-clear>Limpiar</button>
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  p {
+    margin: 0;
+    color: #dfe2eb;
+  }
+  button {
+    align-self: flex-start;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+  }
+</style>
