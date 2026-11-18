@@ -1,9 +1,14 @@
+---
+import ToolHeading from "./ToolHeading.astro";
+---
+
 <section class="tool" aria-labelledby="json-title">
-  <div class="heading">
-    <p class="eyebrow">JSON &amp; Datos</p>
-    <h1 id="json-title">JSON Formatter &amp; Validator</h1>
-    <p>Formateá, validá o minificá JSON directamente en tu navegador.</p>
-  </div>
+  <ToolHeading
+    id="json-title"
+    category="JSON & Datos"
+    title="JSON Formatter & Validator"
+    description="Formateá, validá o minificá JSON directamente en tu navegador."
+  />
   <div class="editor">
     <div class="actions">
       <button type="button" class="primary" data-json-action="format"
@@ -42,24 +47,6 @@
     max-width: 100rem;
     margin: 0 auto;
     padding: 4rem 2rem;
-  }
-  .heading {
-    margin-bottom: 2rem;
-  }
-  h1 {
-    margin: 0.5rem 0;
-    font-size: 2rem;
-    line-height: 1.2;
-  }
-  .heading p {
-    color: #c7c4d7;
-  }
-  .heading .eyebrow {
-    color: #4edea3;
-    font:
-      600 0.75rem "JetBrains Mono",
-      monospace;
-    text-transform: uppercase;
   }
   .editor {
     display: flex;

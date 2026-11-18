@@ -1,23 +1,33 @@
+---
+import ToolHeading from "./ToolHeading.astro";
+---
+
 <section class="tool" aria-labelledby="types-title">
-  <div class="heading">
-    <p class="eyebrow">JSON &amp; Datos</p>
-    <h1 id="types-title">JSON a tipos</h1>
-    <p>Generá tipos a partir de JSON directamente en tu navegador.</p>
-  </div>
+  <ToolHeading
+    id="types-title"
+    category="JSON & Datos"
+    title="JSON a tipos"
+    description="Generá tipos a partir de JSON directamente en tu navegador."
+  />
   <div class="editor">
-    <label for="types-language">Lenguaje de destino</label>
-    <select id="types-language"
-      ><option value="typescript">TypeScript</option><option value="python"
-        >Python</option
-      ></select
-    >
-    <div class="actions">
-      <button type="button" class="primary" data-types-convert
-        >Generar tipos</button
-      ><button type="button" class="secondary" data-types-copy
-        >Copiar resultado</button
-      >
-      <button type="button" class="secondary" data-types-clear>Limpiar</button>
+    <div class="toolbar">
+      <div class="language">
+        <label for="types-language">Lenguaje de destino</label>
+        <select id="types-language"
+          ><option value="typescript">TypeScript</option><option value="python"
+            >Python</option
+          ></select
+        >
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" data-types-convert
+          >Generar tipos</button
+        ><button type="button" class="secondary" data-types-copy
+          >Copiar resultado</button
+        >
+        <button type="button" class="secondary" data-types-clear>Limpiar</button
+        >
+      </div>
     </div>
     <p class="status" role="status" aria-live="polite" data-types-status></p>
     <div class="editor-grid">
@@ -43,25 +53,7 @@
   .tool {
     max-width: 100rem;
     margin: 0 auto;
-    padding: 4rem 2rem;
-  }
-  .heading {
-    margin-bottom: 2rem;
-  }
-  h1 {
-    margin: 0.5rem 0;
-    font-size: 2rem;
-    line-height: 1.2;
-  }
-  .heading p {
-    color: #c7c4d7;
-  }
-  .heading .eyebrow {
-    color: #4edea3;
-    font:
-      600 0.75rem "JetBrains Mono",
-      monospace;
-    text-transform: uppercase;
+    padding: 2rem 2rem;
   }
   .editor {
     display: flex;
@@ -75,6 +67,17 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem 1rem;
+  }
+  .language {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
   }
   .editor-pane {
     display: flex;
@@ -99,11 +102,13 @@
       monospace;
   }
   textarea {
-    min-height: 28rem;
+    height: clamp(16rem, calc(100dvh - 25rem), 28rem);
+    min-height: 16rem;
     resize: vertical;
   }
   select {
-    max-width: 20rem;
+    min-width: 12rem;
+    padding: 0.5rem 0.75rem;
   }
   .actions {
     display: flex;
@@ -139,11 +144,15 @@
   .status[data-error="true"] {
     color: #ffb4ab;
   }
+  .status:empty {
+    display: none;
+  }
   @media (max-width: 900px) {
     .editor-grid {
       grid-template-columns: 1fr;
     }
     textarea {
+      height: 18rem;
       min-height: 18rem;
     }
   }
