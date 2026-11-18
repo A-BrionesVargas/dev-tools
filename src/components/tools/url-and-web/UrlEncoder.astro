@@ -1,0 +1,92 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+---
+
+<section class="tool" aria-labelledby="url-encoder-title">
+  <ToolHeading
+    id="url-encoder-title"
+    category="URL & Web"
+    title="URL Encoder/Decoder"
+    description="Codific� o decodific� componentes de URL en tu navegador."
+  />
+  <div class="editor">
+    <div class="toolbar">
+      <button type="button" data-url-encode>Codificar</button>
+      <button type="button" data-url-decode>Decodificar</button>
+    </div>
+    <p class="status" role="status" aria-live="polite" data-url-status></p>
+    <div class="editor-grid">
+      <EditorTextarea
+        id="url-input"
+        label="Entrada"
+        placeholder="Escrib� el texto"
+        compact
+      />
+      <EditorTextarea
+        id="url-output"
+        label="Resultado"
+        placeholder="El resultado aparecer� ac�"
+        readonly
+        compact
+      />
+    </div>
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  button:hover {
+    background: #e1e0ff;
+  }
+  .status {
+    margin: 0;
+    color: #4edea3;
+    overflow-wrap: anywhere;
+  }
+  .status[data-error="true"] {
+    color: #ffb4ab;
+  }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (max-width: 900px) {
+    .editor-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+  }
+</style>
