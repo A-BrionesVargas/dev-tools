@@ -1,4 +1,5 @@
 ---
+import JwtDebugger from "../components/tools/crypto-and-security/JwtDebugger.astro";
 import BcryptChecker from "../components/tools/crypto-and-security/BcryptChecker.astro";
 import PasswordGenerator from "../components/tools/crypto-and-security/PasswordGenerator.astro";
 import UuidHash from "../components/tools/text-and-characters/UuidHash.astro";
@@ -41,6 +42,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
       <div data-uuid-view hidden><UuidHash /></div>
       <div data-password-view hidden><PasswordGenerator /></div>
       <div data-bcrypt-view hidden><BcryptChecker /></div>
+      <div data-jwt-view hidden><JwtDebugger /></div>
     </main>
   </div>
 </BaseLayout>
@@ -54,6 +56,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
   import "../scripts/tools/text-and-characters/case-converter";
   import "../scripts/tools/text-and-characters/text-counter";
   import "../scripts/tools/text-and-characters/lorem-ipsum";
+  import "../scripts/tools/crypto-and-security/jwt-debugger";
   import "../scripts/tools/crypto-and-security/bcrypt-checker";
   import "../scripts/tools/crypto-and-security/password-generator";
   import "../scripts/sidebar";

@@ -23,7 +23,10 @@ const password = document.querySelector<HTMLElement>("[data-password-view]");
 
 const bcrypt = document.querySelector<HTMLElement>("[data-bcrypt-view]");
 
+const jwt = document.querySelector<HTMLElement>("[data-jwt-view]");
+
 if (
+  !jwt ||
   !bcrypt ||
   !password ||
   !uuid ||
@@ -49,6 +52,7 @@ const updateView = (): void => {
   const showUrl = hash === "#url-encoder-decoder";
   const showInspector = hash === "#url-parser-query-inspector";
   const showSlug = hash === "#slug-generator";
+  const showJwt = hash === "#jwt-debugger";
   const showBcrypt = hash === "#bcrypt-hash-checker";
   const showPassword = hash === "#generador-de-contrasenas-seguras";
   const showUuid = hash === "#generador-de-uuid-hash";
@@ -69,7 +73,8 @@ const updateView = (): void => {
     showCase ||
     showUuid ||
     showPassword ||
-    showBcrypt;
+    showBcrypt ||
+    showJwt;
   json.hidden = !showJson;
   types.hidden = !showTypes;
   csv.hidden = !showCsv;
@@ -83,6 +88,7 @@ const updateView = (): void => {
   uuid.hidden = !showUuid;
   password.hidden = !showPassword;
   bcrypt.hidden = !showBcrypt;
+  jwt.hidden = !showJwt;
 };
 
 window.addEventListener("hashchange", updateView);
