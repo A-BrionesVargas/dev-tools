@@ -15,7 +15,12 @@ interface Props {
     | "data-url-clear"
     | "data-inspector-clear"
     | "data-slug-clear"
-    | "data-base64-clear";
+    | "data-base64-clear"
+    | "data-counter-clear"
+    | "data-case-clear"
+    | "data-uuid-clear"
+    | "data-lorem-clear";
+  clearLabel?: string;
 }
 
 const {
@@ -26,6 +31,7 @@ const {
   compact = false,
   testId,
   clearAttribute,
+  clearLabel = "Limpiar entrada y resultado",
 } = Astro.props;
 ---
 
@@ -54,8 +60,8 @@ const {
             type="button"
             class="icon-button"
             {...{ [clearAttribute]: "" }}
-            aria-label="Limpiar entrada y resultado"
-            title="Limpiar entrada y resultado"
+            aria-label={clearLabel}
+            title={clearLabel}
           >
             <MaterialIcon name="delete_outline" size={20} />
           </button>

@@ -18,12 +18,13 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
       ><button type="button" data-case="title">Tipo Título</button><button
         type="button"
         data-case="sentence">Tipo oración</button
-      ><button type="button" data-case-clear>Limpiar</button>
+      >
     </div>
     <p class="status" role="status" aria-live="polite" data-case-status></p>
     <div class="grid">
       <EditorTextarea
         id="case-input"
+        clearAttribute="data-case-clear"
         label="Entrada"
         placeholder="Escribí el texto"
         compact

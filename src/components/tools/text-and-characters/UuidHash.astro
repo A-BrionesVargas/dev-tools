@@ -17,15 +17,13 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
       ><select id="hash-algorithm"
         ><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option
         ></select
-      ><button type="button" data-hash-run>Calcular hash</button><button
-        type="button"
-        data-uuid-clear>Limpiar</button
-      >
+      ><button type="button" data-hash-run>Calcular hash</button>
     </div>
     <p class="status" role="status" aria-live="polite" data-uuid-status></p>
     <div class="grid">
       <EditorTextarea
         id="uuid-input"
+        clearAttribute="data-uuid-clear"
         label="Texto para hash"
         placeholder="Escribí el texto"
         compact

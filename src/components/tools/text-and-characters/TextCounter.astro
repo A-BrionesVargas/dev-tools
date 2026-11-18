@@ -16,11 +16,12 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
     </p>
     <EditorTextarea
       id="counter-input"
+      clearAttribute="data-counter-clear"
+      clearLabel="Limpiar texto"
       label="Texto"
       placeholder="Escribí el texto"
       compact
     />
-    <button type="button" data-counter-clear>Limpiar</button>
   </div>
 </section>
 <style>
@@ -40,15 +41,6 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
   p {
     margin: 0;
     color: #dfe2eb;
-  }
-  button {
-    align-self: flex-start;
-    padding: 0.5rem 0.75rem;
-    border: 0;
-    border-radius: 0.25rem;
-    font-weight: 600;
-    background: #c0c1ff;
-    color: #1000a9;
   }
   @media (max-width: 639px) {
     .tool {
