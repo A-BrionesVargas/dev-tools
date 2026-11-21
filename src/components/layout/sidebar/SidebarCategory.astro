@@ -6,15 +6,24 @@ interface Props {
   category: ToolCategory;
 }
 const { category } = Astro.props;
+const listId = `category-${category.tools[0].path}`;
 ---
 
 <section class="category" data-tool-category>
   <h2 class="heading">
-    <span>{category.name}</span><span class="count"
-      >{category.tools.length}</span
+    <button
+      type="button"
+      data-category-toggle
+      aria-expanded="false"
+      aria-controls={listId}
     >
+      <MaterialIcon name="chevron_right" size={18} />
+      <span>{category.name}</span><span class="count"
+        >{category.tools.length}</span
+      >
+    </button>
   </h2>
-  <ul>
+  <ul id={listId} hidden>
     {
       category.tools.map((tool) => (
         <li data-tool-item data-search={tool.name.toLowerCase()}>
@@ -30,10 +39,7 @@ const { category } = Astro.props;
 
 <style>
   .heading {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 0 0.35rem;
-    padding: 0 0.5rem;
+    margin: 0;
     color: #908fa0;
     font:
       600 0.625rem/0.875rem "JetBrains Mono",
@@ -41,7 +47,37 @@ const { category } = Astro.props;
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
+  .heading button {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    padding: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  .heading button:hover {
+    color: #dfe2eb;
+  }
+  .heading button:focus-visible {
+    outline: 2px solid #c0c1ff;
+  }
+  .heading button[aria-expanded="true"] :global(.material-symbols-outlined) {
+    transform: rotate(90deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heading button :global(.material-symbols-outlined) {
+      transition: transform 0.2s;
+    }
+  }
   .count {
+    margin-left: auto;
     padding: 0.15rem 0.4rem;
     border-radius: 0.75rem;
     background: #262a31;
@@ -71,6 +107,16 @@ const { category } = Astro.props;
     background: #262a31;
     color: #dfe2eb;
   }
+  :global(::highlight(sidebar-search)) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .sidebar-label :global(mark.search-match) {
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
   .sidebar-label {
     overflow-wrap: anywhere;
   }
@@ -81,6 +127,7 @@ const { category } = Astro.props;
     display: none;
   }
   :global(body.sidebar-collapsed) ul {
+    display: block;
     padding: 0;
   }
   :global(body.sidebar-collapsed) a {
