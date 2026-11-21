@@ -66,8 +66,12 @@ action.addEventListener("click", () => {
   try {
     const lines = compareText(first.value, second.value);
     output = formatTextDiff(lines);
-    if (first.value === second.value)
-      status.textContent = "Los textos son iguales.";
+    const differences = lines.filter(
+      (line) => line.kind !== "unchanged",
+    ).length;
+    status.textContent = differences
+      ? `Se encontraron ${differences} diferencias.`
+      : "Los documentos son equivalentes.";
     if (lines.length) {
       const fragment = document.createDocumentFragment();
       for (const line of lines) {
