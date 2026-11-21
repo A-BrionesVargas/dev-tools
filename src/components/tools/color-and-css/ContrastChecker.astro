@@ -1,0 +1,159 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+---
+
+<section class="tool" aria-labelledby="contrast-title">
+  <ToolHeading
+    id="contrast-title"
+    category="Color & CSS"
+    title="Comprobador de contraste"
+    description="Comprobá la legibilidad de dos colores según WCAG."
+  />
+  <div class="editor">
+    <p>
+      Ingresá colores HEX (#fff o #ffffff), RGB o HSL opacos. La transparencia
+      no se admite.
+    </p>
+    <div class="grid">
+      <div class="color-field">
+        <div class="color-controls">
+          <EditorTextarea
+            id="contrast-text"
+            label="Color de texto"
+            placeholder="#000000"
+            clearAttribute="data-contrast-text-clear"
+            clearLabel="Limpiar color de texto"
+            singleLine
+          /><input
+            id="contrast-text-picker"
+            type="color"
+            value="#000000"
+            aria-label="Seleccionar color de texto"
+          />
+        </div>
+      </div>
+      <div class="color-field">
+        <div class="color-controls">
+          <EditorTextarea
+            id="contrast-background"
+            label="Color de fondo"
+            placeholder="#ffffff"
+            clearAttribute="data-contrast-background-clear"
+            clearLabel="Limpiar color de fondo"
+            singleLine
+          /><input
+            id="contrast-background-picker"
+            type="color"
+            value="#ffffff"
+            aria-label="Seleccionar color de fondo"
+          />
+        </div>
+      </div>
+    </div>
+    <div>
+      <button type="button" data-contrast-swap>Intercambiar colores</button>
+    </div>
+    <p class="status" role="status" aria-live="polite" data-contrast-status></p>
+    <div data-contrast-results hidden>
+      <div class="preview" data-contrast-preview>
+        <strong>Vista previa de texto normal</strong><br /><span
+          >Texto grande de ejemplo</span
+        >
+      </div>
+      <p class="ratio">
+        Relación de contraste: <strong data-contrast-ratio></strong>
+      </p>
+      <p>Texto grande: al menos 18 puntos, o 14 puntos en negrita.</p>
+      <div class="results" data-contrast-levels></div>
+    </div>
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  p {
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .color-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .color-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+    align-items: end;
+    gap: 0.5rem;
+  }
+  input[type="color"] {
+    width: 3.5rem;
+    height: 3.5rem;
+    cursor: pointer;
+  }
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    background: #c0c1ff;
+    color: #1000a9;
+    cursor: pointer;
+  }
+  .status {
+    color: #4edea3;
+  }
+  .status[data-error="true"] {
+    color: #ffb4ab;
+  }
+  .preview {
+    padding: 1.5rem;
+    border-radius: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+  .preview span {
+    font-size: 1.5rem;
+  }
+  .ratio {
+    margin: 1rem 0 0.5rem;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .results :global(p) {
+    padding: 0.75rem;
+    background: #252932;
+    border-radius: 0.25rem;
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

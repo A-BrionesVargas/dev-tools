@@ -33,9 +33,12 @@ const jwt = document.querySelector<HTMLElement>("[data-jwt-view]");
 
 const gradient = document.querySelector<HTMLElement>("[data-gradient-view]");
 
+const contrast = document.querySelector<HTMLElement>("[data-contrast-view]");
+
 const color = document.querySelector<HTMLElement>("[data-color-view]");
 
 if (
+  !contrast ||
   !regex ||
   !textComparator ||
   !color ||
@@ -59,7 +62,9 @@ if (
 )
   throw new Error("Page views not found");
 
-const updateView = (): void => {
+const initialTitle = document.title;
+
+const updateView = (moveFocus = false): void => {
   const hash = window.location.hash;
   const showTextComparator = hash === "#comparador-texto-codigo";
   const showComparator = hash === "#comparador-json";
@@ -69,6 +74,7 @@ const updateView = (): void => {
   const showUrl = hash === "#url-encoder-decoder";
   const showInspector = hash === "#url-parser-query-inspector";
   const showSlug = hash === "#slug-generator";
+  const showContrast = hash === "#comprobador-de-contraste";
   const showColor = hash === "#conversor-hex-rgb-hsl";
   const showGradient = hash === "#css-gradient-generator";
   const showJwt = hash === "#jwt-debugger";
@@ -99,7 +105,8 @@ const updateView = (): void => {
     showBcrypt ||
     showJwt ||
     showGradient ||
-    showColor;
+    showColor ||
+    showContrast;
   textComparator.hidden = !showTextComparator;
   comparator.hidden = !showComparator;
   json.hidden = !showJson;
@@ -119,7 +126,22 @@ const updateView = (): void => {
   jwt.hidden = !showJwt;
   gradient.hidden = !showGradient;
   color.hidden = !showColor;
+  contrast.hidden = !showContrast;
+
+  const activeView = document.querySelector<HTMLElement>(
+    "main > div:not([hidden])",
+  );
+  const heading = activeView?.querySelector<HTMLElement>("h1");
+  document.title =
+    activeView === home || !heading
+      ? initialTitle
+      : `${heading.textContent?.trim()} | DevTOOLS`;
+  if (moveFocus && heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  }
 };
 
-window.addEventListener("hashchange", updateView);
+window.addEventListener("hashchange", () => updateView(true));
 updateView();

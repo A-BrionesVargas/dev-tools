@@ -3,10 +3,12 @@ const buttons = document.querySelectorAll<HTMLButtonElement>(
   "[data-sidebar-toggle]",
 );
 const backdrop = document.querySelector<HTMLElement>("[data-sidebar-backdrop]");
+const pageContent = document.querySelector<HTMLElement>(".page-content");
 const mobileViewport = window.matchMedia("(max-width: 767px)");
 let desktopCollapsed = false;
 
-if (!sidebar || !backdrop) throw new Error("Sidebar elements not found");
+if (!sidebar || !backdrop || !pageContent)
+  throw new Error("Sidebar elements not found");
 
 const updateSidebar = (): void => {
   const mobile = mobileViewport.matches;
@@ -18,6 +20,14 @@ const updateSidebar = (): void => {
     !mobile && desktopCollapsed,
   );
   sidebar.inert = mobile && !expanded;
+  pageContent.inert = mobile && expanded;
+  if (mobile && expanded) {
+    sidebar.setAttribute("role", "dialog");
+    sidebar.setAttribute("aria-modal", "true");
+  } else {
+    sidebar.removeAttribute("role");
+    sidebar.removeAttribute("aria-modal");
+  }
   buttons.forEach((button) => {
     const label = mobile
       ? expanded
@@ -36,6 +46,8 @@ export const openSidebar = (): void => {
   if (mobileViewport.matches) document.body.classList.add("sidebar-open");
   else desktopCollapsed = false;
   updateSidebar();
+  if (mobileViewport.matches)
+    sidebar.querySelector<HTMLButtonElement>("[data-sidebar-toggle]")?.focus();
 };
 
 const closeMobileSidebar = (restoreFocus = false): void => {
@@ -49,8 +61,13 @@ const closeMobileSidebar = (restoreFocus = false): void => {
 
 buttons.forEach((button) =>
   button.addEventListener("click", () => {
-    if (mobileViewport.matches) document.body.classList.toggle("sidebar-open");
-    else desktopCollapsed = !desktopCollapsed;
+    if (mobileViewport.matches) {
+      if (document.body.classList.contains("sidebar-open"))
+        closeMobileSidebar(true);
+      else openSidebar();
+      return;
+    }
+    desktopCollapsed = !desktopCollapsed;
     updateSidebar();
   }),
 );
@@ -62,6 +79,26 @@ document.addEventListener("keydown", (event) => {
     document.body.classList.contains("sidebar-open")
   )
     closeMobileSidebar(true);
+  if (
+    event.key === "Tab" &&
+    mobileViewport.matches &&
+    document.body.classList.contains("sidebar-open")
+  ) {
+    const focusable = Array.from(
+      sidebar.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((element) => element.getClientRects().length > 0);
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
 });
 sidebar.querySelectorAll<HTMLAnchorElement>("nav a").forEach((link) =>
   link.addEventListener("click", () => {

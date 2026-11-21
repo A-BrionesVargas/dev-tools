@@ -1,4 +1,5 @@
 ---
+import ContrastChecker from "../components/tools/color-and-css/ContrastChecker.astro";
 import ColorConverter from "../components/tools/color-and-css/ColorConverter.astro";
 import GradientGenerator from "../components/tools/color-and-css/GradientGenerator.astro";
 import JwtDebugger from "../components/tools/crypto-and-security/JwtDebugger.astro";
@@ -52,32 +53,67 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
       <div data-bcrypt-view hidden><BcryptChecker /></div>
       <div data-jwt-view hidden><JwtDebugger /></div>
       <div data-gradient-view hidden><GradientGenerator /></div>
+      <div data-contrast-view hidden><ContrastChecker /></div>
       <div data-color-view hidden><ColorConverter /></div>
     </main>
   </div>
 </BaseLayout>
 
 <script>
-  import "../scripts/tools/url-and-web/url-encoder";
-  import "../scripts/tools/url-and-web/url-inspector";
-  import "../scripts/tools/url-and-web/slug-generator";
-  import "../scripts/tools/url-and-web/base64-encoder";
-  import "../scripts/tools/text-and-characters/uuid-hash";
-  import "../scripts/tools/text-and-characters/case-converter";
-  import "../scripts/tools/text-and-characters/text-counter";
-  import "../scripts/tools/text-and-characters/regex-tester";
-  import "../scripts/tools/text-and-characters/text-comparator";
-  import "../scripts/tools/text-and-characters/lorem-ipsum";
-  import "../scripts/tools/color-and-css/color-converter";
-  import "../scripts/tools/color-and-css/gradient-generator";
-  import "../scripts/tools/crypto-and-security/jwt-debugger";
-  import "../scripts/tools/crypto-and-security/bcrypt-checker";
-  import "../scripts/tools/crypto-and-security/password-generator";
   import "../scripts/sidebar";
   import "../scripts/toolSearch";
   import "../scripts/viewNavigation";
-  import "../scripts/tools/json-and-data/json-comparator";
-  import "../scripts/tools/json-and-data/json-formatter";
-  import "../scripts/tools/json-and-data/json-to-types";
-  import "../scripts/tools/json-and-data/csv-to-json";
+
+  const loaders: Record<string, () => Promise<unknown>> = {
+    "#json-formatter-validator": () =>
+      import("../scripts/tools/json-and-data/json-formatter"),
+    "#comparador-json": () =>
+      import("../scripts/tools/json-and-data/json-comparator"),
+    "#json-a-tipos": () =>
+      import("../scripts/tools/json-and-data/json-to-types"),
+    "#json-to-typescript": () =>
+      import("../scripts/tools/json-and-data/json-to-types"),
+    "#parser-csv-a-json": () =>
+      import("../scripts/tools/json-and-data/csv-to-json"),
+    "#url-encoder-decoder": () =>
+      import("../scripts/tools/url-and-web/url-encoder"),
+    "#url-parser-query-inspector": () =>
+      import("../scripts/tools/url-and-web/url-inspector"),
+    "#slug-generator": () =>
+      import("../scripts/tools/url-and-web/slug-generator"),
+    "#base64-string-encoder": () =>
+      import("../scripts/tools/url-and-web/base64-encoder"),
+    "#generador-lorem-ipsum": () =>
+      import("../scripts/tools/text-and-characters/lorem-ipsum"),
+    "#probador-expresiones-regulares": () =>
+      import("../scripts/tools/text-and-characters/regex-tester"),
+    "#comparador-texto-codigo": () =>
+      import("../scripts/tools/text-and-characters/text-comparator"),
+    "#contador-de-caracteres-y-palabras": () =>
+      import("../scripts/tools/text-and-characters/text-counter"),
+    "#conversor-case": () =>
+      import("../scripts/tools/text-and-characters/case-converter"),
+    "#generador-de-uuid-hash": () =>
+      import("../scripts/tools/text-and-characters/uuid-hash"),
+    "#generador-de-contrasenas-seguras": () =>
+      import("../scripts/tools/crypto-and-security/password-generator"),
+    "#bcrypt-hash-checker": () =>
+      import("../scripts/tools/crypto-and-security/bcrypt-checker"),
+    "#jwt-debugger": () =>
+      import("../scripts/tools/crypto-and-security/jwt-debugger"),
+    "#css-gradient-generator": () =>
+      import("../scripts/tools/color-and-css/gradient-generator"),
+    "#comprobador-de-contraste": () =>
+      import("../scripts/tools/color-and-css/contrast-checker"),
+    "#conversor-hex-rgb-hsl": () =>
+      import("../scripts/tools/color-and-css/color-converter"),
+  };
+
+  const loadTool = (): void => {
+    void loaders[window.location.hash]?.().catch((error: unknown) => {
+      console.error("Could not load tool", error);
+    });
+  };
+  window.addEventListener("hashchange", loadTool);
+  loadTool();
 </script>
