@@ -1,0 +1,132 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+---
+
+<section class="tool" aria-labelledby="date-title">
+  <ToolHeading
+    id="date-title"
+    category="Fecha & Hora"
+    title="Conversor de fechas y timestamps"
+    description="Convertí fechas y timestamps localmente en tu navegador."
+  />
+  <div class="editor">
+    <div class="controls">
+      <label
+        >Zona horaria <select data-date-zone
+          ><option value="UTC">UTC</option></select
+        ></label
+      >
+      <label
+        >Unidad <select data-date-unit
+          ><option value="seconds">Segundos</option><option value="milliseconds"
+            >Milisegundos</option
+          ></select
+        ></label
+      >
+    </div>
+    <p>
+      Formato de fecha: AAAA-MM-DD HH:mm:ss.sss. Las horas ambiguas o
+      inexistentes se rechazan.
+    </p>
+    <div class="toolbar">
+      <button type="button" data-date-to-timestamp>Fecha a timestamp →</button
+      ><button type="button" data-timestamp-to-date>← Timestamp a fecha</button
+      ><button type="button" data-date-now>Usar instante actual</button>
+    </div>
+    <p class="status" role="status" aria-live="polite" data-date-status></p>
+    <div class="grid">
+      <EditorTextarea
+        id="date-input"
+        label="Fecha y hora"
+        placeholder="2024-01-01 12:00:00.000"
+        clearAttribute="data-date-clear"
+        short
+      />
+      <EditorTextarea
+        id="timestamp-input"
+        label="Timestamp"
+        placeholder="1704110400"
+        clearAttribute="data-timestamp-clear"
+        short
+      />
+    </div>
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  .controls,
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+  select {
+    max-width: 100%;
+    padding: 0.5rem;
+    color: #dfe2eb;
+    background: #0a0e14;
+    border: 1px solid #777;
+    border-radius: 0.25rem;
+  }
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  button:hover {
+    background: #e1e0ff;
+  }
+  p {
+    margin: 0;
+  }
+  .status {
+    color: #4edea3;
+    overflow-wrap: anywhere;
+  }
+  .status[data-error="true"] {
+    color: #ffb4ab;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+    .controls label {
+      width: 100%;
+    }
+  }
+</style>

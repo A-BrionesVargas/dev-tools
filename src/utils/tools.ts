@@ -11,6 +11,16 @@ export interface ToolCategory {
 
 export const categories: ToolCategory[] = [
   {
+    name: "Fecha & Hora",
+    tools: [
+      {
+        name: "Conversor de fechas y timestamps",
+        icon: "schedule",
+        path: "conversor-fechas-timestamps",
+      },
+    ],
+  },
+  {
     name: "JSON & Datos",
     tools: [
       {
