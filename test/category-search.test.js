@@ -7,9 +7,9 @@ function setup() {
   const dom = new JSDOM(`
     <input data-tool-search><input data-tool-search>
     <section data-tool-category><button data-category-toggle aria-expanded="false" aria-controls="json">JSON <span>2</span></button>
-      <ul id="json" hidden><li data-tool-item data-search="json formatter">JSON Formatter</li><li data-tool-item data-search="json parser">JSON Parser</li></ul></section>
+      <ul id="json" hidden><li data-tool-item data-search="json formatter"><span class="sidebar-label">JSON Formatter</span></li><li data-tool-item data-search="json parser"><span class="sidebar-label">JSON Parser</span></li></ul></section>
     <section data-tool-category><button data-category-toggle aria-expanded="false" aria-controls="web">Web <span>1</span></button>
-      <ul id="web" hidden><li data-tool-item data-search="url encoder">URL Encoder</li></ul></section>
+      <ul id="web" hidden><li data-tool-item data-search="url encoder"><span class="sidebar-label">URL Encoder</span></li></ul></section>
     <p data-no-results hidden>No se encontraron herramientas.</p>`);
   const doc = dom.window.document;
   initCategorySearch(doc);
@@ -47,14 +47,11 @@ test("both searches open matches, update highlights and restore previous expansi
   assert.equal(buttons[0].getAttribute("aria-expanded"), "true");
   assert.equal(categories[1].hidden, true);
   assert.equal(doc.querySelectorAll(".search-match").length, 1);
-  assert.equal(
-    doc.querySelector(".search-match").textContent,
-    "JSON Formatter",
-  );
+  assert.equal(doc.querySelector(".search-match").textContent, "Formatter");
   search(1, "encoder");
   assert.equal(inputs[0].value, "encoder");
   assert.equal(categories[0].hidden, true);
-  assert.equal(doc.querySelector(".search-match").textContent, "URL Encoder");
+  assert.equal(doc.querySelector(".search-match").textContent, "Encoder");
   search(1, "missing");
   assert.ok(categories.every((category) => category.hidden));
   assert.equal(doc.querySelector("[data-no-results]").hidden, false);
@@ -65,4 +62,27 @@ test("both searches open matches, update highlights and restore previous expansi
   assert.equal(buttons[1].getAttribute("aria-expanded"), "true");
   assert.equal(doc.querySelector("[data-no-results]").hidden, true);
   assert.equal(doc.querySelectorAll(".search-match").length, 0);
+});
+
+test("underlines only each matching fragment and treats search text literally", () => {
+  const { doc, search } = setup();
+  search(0, "json");
+  assert.deepEqual(
+    [...doc.querySelectorAll("mark")].map((mark) => mark.textContent),
+    ["JSON", "JSON"],
+  );
+  assert.equal(
+    doc.querySelector(".sidebar-label").textContent,
+    "JSON Formatter",
+  );
+  search(0, "form");
+  assert.equal(doc.querySelector("mark").textContent, "Form");
+  search(0, ".*");
+  assert.equal(doc.querySelectorAll("mark").length, 0);
+  search(0, "");
+  assert.equal(doc.querySelectorAll("mark").length, 0);
+  assert.equal(
+    doc.querySelector(".sidebar-label").textContent,
+    "JSON Formatter",
+  );
 });

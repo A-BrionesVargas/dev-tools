@@ -4,6 +4,54 @@ export function initCategorySearch(root: Document): void {
   const categories = root.querySelectorAll<HTMLElement>("[data-tool-category]");
   const expansion = new Map<HTMLElement, boolean>();
   let searching = false;
+  const labels = Array.from(items, (item) => ({
+    item,
+    label: item.querySelector<HTMLElement>(".sidebar-label"),
+    text: item.querySelector<HTMLElement>(".sidebar-label")?.textContent ?? "",
+  }));
+  const view = root.defaultView;
+
+  function highlightMatches(query: string): void {
+    const ranges: Range[] = [];
+    const supportsHighlights = Boolean(view?.CSS?.highlights && view.Highlight);
+    view?.CSS?.highlights?.delete("sidebar-search");
+    for (const { item, label, text } of labels) {
+      if (!label) continue;
+      label.textContent = text;
+      if (!query || item.hidden) continue;
+      const expression = new RegExp(
+        query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+        "giu",
+      );
+      const matches = Array.from(text.matchAll(expression));
+      if (supportsHighlights) {
+        const node = label.firstChild;
+        if (!node) continue;
+        for (const match of matches) {
+          const range = root.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          ranges.push(range);
+        }
+      } else {
+        const fragment = root.createDocumentFragment();
+        let offset = 0;
+        for (const match of matches) {
+          fragment.append(text.slice(offset, match.index));
+          const mark = root.createElement("mark");
+          mark.className = "search-match";
+          mark.textContent = match[0];
+          fragment.append(mark);
+          offset = match.index + match[0].length;
+        }
+        fragment.append(text.slice(offset));
+        label.replaceChildren(fragment);
+      }
+    }
+    if (supportsHighlights && view) {
+      view.CSS.highlights.set("sidebar-search", new view.Highlight(...ranges));
+    }
+  }
 
   categories.forEach((category) => {
     const button = category.querySelector<HTMLButtonElement>(
@@ -39,8 +87,8 @@ export function initCategorySearch(root: Document): void {
       }
       items.forEach((item) => {
         item.hidden = !(item.dataset.search ?? "").includes(query);
-        item.classList.toggle("search-match", Boolean(query) && !item.hidden);
       });
+      highlightMatches(query);
       categories.forEach((category) => {
         const hasMatches = Boolean(
           category.querySelector("[data-tool-item]:not([hidden])"),

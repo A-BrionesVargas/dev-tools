@@ -107,9 +107,13 @@ const listId = `category-${category.tools[0].path}`;
     background: #262a31;
     color: #dfe2eb;
   }
-  li.search-match a {
-    background: #38365c;
-    color: #fff;
+  :global(::highlight(sidebar-search)) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .sidebar-label :global(mark.search-match) {
+    background: transparent;
+    color: inherit;
     text-decoration: underline;
     text-underline-offset: 0.15em;
   }
