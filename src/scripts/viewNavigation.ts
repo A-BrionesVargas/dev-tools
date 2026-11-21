@@ -62,7 +62,9 @@ if (
 )
   throw new Error("Page views not found");
 
-const updateView = (): void => {
+const initialTitle = document.title;
+
+const updateView = (moveFocus = false): void => {
   const hash = window.location.hash;
   const showTextComparator = hash === "#comparador-texto-codigo";
   const showComparator = hash === "#comparador-json";
@@ -125,7 +127,21 @@ const updateView = (): void => {
   gradient.hidden = !showGradient;
   color.hidden = !showColor;
   contrast.hidden = !showContrast;
+
+  const activeView = document.querySelector<HTMLElement>(
+    "main > div:not([hidden])",
+  );
+  const heading = activeView?.querySelector<HTMLElement>("h1");
+  document.title =
+    activeView === home || !heading
+      ? initialTitle
+      : `${heading.textContent?.trim()} | DevTOOLS`;
+  if (moveFocus && heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+  }
 };
 
-window.addEventListener("hashchange", updateView);
+window.addEventListener("hashchange", () => updateView(true));
 updateView();
