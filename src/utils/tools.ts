@@ -60,6 +60,11 @@ export const categories: ToolCategory[] = [
     name: "Texto & Caracteres",
     tools: [
       {
+        name: "Comparador de texto y código",
+        icon: "difference",
+        path: "comparador-texto-codigo",
+      },
+      {
         name: "Generador Lorem Ipsum",
         icon: "notes",
         path: "generador-lorem-ipsum",

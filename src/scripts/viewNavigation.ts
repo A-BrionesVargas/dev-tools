@@ -1,3 +1,6 @@
+const textComparator = document.querySelector<HTMLElement>(
+  "[data-text-compare-view]",
+);
 const home = document.querySelector<HTMLElement>("[data-home-view]");
 const comparator = document.querySelector<HTMLElement>("[data-compare-view]");
 const json = document.querySelector<HTMLElement>("[data-json-view]");
@@ -31,6 +34,7 @@ const gradient = document.querySelector<HTMLElement>("[data-gradient-view]");
 const color = document.querySelector<HTMLElement>("[data-color-view]");
 
 if (
+  !textComparator ||
   !color ||
   !gradient ||
   !jwt ||
@@ -54,6 +58,7 @@ if (
 
 const updateView = (): void => {
   const hash = window.location.hash;
+  const showTextComparator = hash === "#comparador-texto-codigo";
   const showComparator = hash === "#comparador-json";
   const showJson = hash === "#json-formatter-validator";
   const showTypes = hash === "#json-a-tipos" || hash === "#json-to-typescript";
@@ -72,6 +77,7 @@ const updateView = (): void => {
   const showLorem = hash === "#generador-lorem-ipsum";
   const showBase64 = hash === "#base64-string-encoder";
   home.hidden =
+    showTextComparator ||
     showComparator ||
     showJson ||
     showTypes ||
@@ -89,6 +95,7 @@ const updateView = (): void => {
     showJwt ||
     showGradient ||
     showColor;
+  textComparator.hidden = !showTextComparator;
   comparator.hidden = !showComparator;
   json.hidden = !showJson;
   types.hidden = !showTypes;
