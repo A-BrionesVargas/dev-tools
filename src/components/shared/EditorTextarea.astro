@@ -8,6 +8,7 @@ interface Props {
   readonly?: boolean;
   compact?: boolean;
   short?: boolean;
+  singleLine?: boolean;
   testId?: string;
   clearAttribute?:
     | "data-compare-first-clear"
@@ -41,6 +42,7 @@ const {
   readonly = false,
   compact = false,
   short = false,
+  singleLine = false,
   testId,
   clearAttribute,
   clearLabel = "Limpiar entrada y resultado",
@@ -49,7 +51,7 @@ const {
 
 <div class="editor-pane">
   <label for={id}>{label}</label>
-  <div class:list={["textarea-wrapper", { compact, short }]}>
+  <div class:list={["textarea-wrapper", { compact, short, singleLine }]}>
     <textarea
       id={id}
       data-testid={testId}
@@ -120,6 +122,12 @@ const {
     height: 7rem;
     min-height: 7rem;
   }
+  .singleLine textarea {
+    height: 3.5rem;
+    min-height: 3.5rem;
+    padding-block: 1rem;
+    font-size: 1rem;
+  }
   .textarea-actions {
     position: absolute;
     top: 0.5rem;
@@ -152,6 +160,10 @@ const {
     .short textarea {
       height: 7rem;
       min-height: 7rem;
+    }
+    .singleLine textarea {
+      height: 3.5rem;
+      min-height: 3.5rem;
     }
   }
 </style>

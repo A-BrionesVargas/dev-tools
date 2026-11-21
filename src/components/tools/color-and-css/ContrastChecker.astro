@@ -17,27 +17,38 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
     </p>
     <div class="grid">
       <div class="color-field">
-        <EditorTextarea
-          id="contrast-text"
-          label="Color de texto"
-          placeholder="#000000"
-          clearAttribute="data-contrast-text-clear"
-          clearLabel="Limpiar color de texto"
-          short
-        /><label for="contrast-text-picker">Seleccionar color de texto</label
-        ><input id="contrast-text-picker" type="color" value="#000000" />
+        <div class="color-controls">
+          <EditorTextarea
+            id="contrast-text"
+            label="Color de texto"
+            placeholder="#000000"
+            clearAttribute="data-contrast-text-clear"
+            clearLabel="Limpiar color de texto"
+            singleLine
+          /><input
+            id="contrast-text-picker"
+            type="color"
+            value="#000000"
+            aria-label="Seleccionar color de texto"
+          />
+        </div>
       </div>
       <div class="color-field">
-        <EditorTextarea
-          id="contrast-background"
-          label="Color de fondo"
-          placeholder="#ffffff"
-          clearAttribute="data-contrast-background-clear"
-          clearLabel="Limpiar color de fondo"
-          short
-        /><label for="contrast-background-picker"
-          >Seleccionar color de fondo</label
-        ><input id="contrast-background-picker" type="color" value="#ffffff" />
+        <div class="color-controls">
+          <EditorTextarea
+            id="contrast-background"
+            label="Color de fondo"
+            placeholder="#ffffff"
+            clearAttribute="data-contrast-background-clear"
+            clearLabel="Limpiar color de fondo"
+            singleLine
+          /><input
+            id="contrast-background-picker"
+            type="color"
+            value="#ffffff"
+            aria-label="Seleccionar color de fondo"
+          />
+        </div>
       </div>
     </div>
     <div>
@@ -86,9 +97,15 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
     gap: 0.5rem;
     min-width: 0;
   }
+  .color-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+    align-items: end;
+    gap: 0.5rem;
+  }
   input[type="color"] {
-    width: 4rem;
-    height: 2.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
     cursor: pointer;
   }
   button {
@@ -119,7 +136,7 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
   }
   .results {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: 0.5rem;
     margin-top: 1rem;
   }
@@ -135,8 +152,7 @@ import EditorTextarea from "../../shared/EditorTextarea.astro";
     .editor {
       padding: 1rem;
     }
-    .grid,
-    .results {
+    .grid {
       grid-template-columns: 1fr;
     }
   }
