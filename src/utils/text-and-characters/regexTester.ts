@@ -38,3 +38,38 @@ export function findMatches(
   }
   return { matches, limited: expression.global && matches.length >= limit };
 }
+
+/** Escapes selected text for use as a JavaScript RegExp constructor pattern. */
+export function escapeRegexLiteral(text: string): string {
+  return text.replace(/[\\^$.*+?()[\]{}|/\n\r\u2028\u2029]/g, (character) => {
+    switch (character) {
+      case "\n":
+        return "\\n";
+      case "\r":
+        return "\\r";
+      case "\u2028":
+        return "\\u2028";
+      case "\u2029":
+        return "\\u2029";
+      default:
+        return `\\${character}`;
+    }
+  });
+}
+
+/** Proposes a shape, not a semantic validator, based on the selection. */
+export function regexFromSelection(
+  text: string,
+  mode: "exact" | "similar",
+): string {
+  if (mode === "exact") return escapeRegexLiteral(text);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return "\\d{4}-\\d{2}-\\d{2}";
+  if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(text))
+    return "(?:\\d{1,3}\\.){3}\\d{1,3}";
+  return text
+    .split(/(\d+)/)
+    .map((part) =>
+      /^\d+$/.test(part) ? `\\d{${part.length}}` : escapeRegexLiteral(part),
+    )
+    .join("");
+}

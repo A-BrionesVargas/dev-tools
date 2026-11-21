@@ -73,6 +73,18 @@ import MaterialIcon from "../../shared/MaterialIcon.astro";
         ><MaterialIcon name="delete_outline" size={20} /></button
       >
     </div>
+    <div
+      class="selection-actions"
+      aria-label="Generar expresión desde la selección"
+    >
+      <button type="button" data-regex-exact disabled>Texto exacto</button>
+      <button type="button" data-regex-similar disabled>Patrón similar</button>
+    </div>
+    <p class="selection-help">
+      Seleccioná texto arriba para generar una expresión. El patrón similar
+      reconoce fechas e IP por su formato; en otros textos generaliza los grupos
+      de números. Revisá el resultado: no valida fechas ni direcciones.
+    </p>
     <p role="status" aria-live="polite" data-regex-status>
       Ingresá una expresión para comenzar.
     </p>
@@ -156,6 +168,26 @@ import MaterialIcon from "../../shared/MaterialIcon.astro";
   .clear:hover {
     background: #31353c;
     color: #dfe2eb;
+  }
+  .selection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .selection-actions button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  .selection-actions button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .selection-help {
+    color: #c7c4d7;
   }
   fieldset {
     border: 1px solid #777787;

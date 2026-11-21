@@ -1,4 +1,7 @@
-import type { MatchResult } from "../../../utils/text-and-characters/regexTester";
+import {
+  regexFromSelection,
+  type MatchResult,
+} from "../../../utils/text-and-characters/regexTester";
 
 const pattern = document.querySelector<HTMLInputElement>("#regex-pattern")!;
 const text = document.querySelector<HTMLTextAreaElement>("#regex-text")!;
@@ -10,6 +13,39 @@ const highlight = document.querySelector<HTMLElement>(
   "[data-regex-highlight]",
 )!;
 const clear = document.querySelector<HTMLButtonElement>("[data-regex-clear]")!;
+const exact = document.querySelector<HTMLButtonElement>("[data-regex-exact]")!;
+const similar = document.querySelector<HTMLButtonElement>(
+  "[data-regex-similar]",
+)!;
+function updateSelection() {
+  const selected = text.selectionEnd > text.selectionStart;
+  exact.disabled = !selected;
+  similar.disabled = !selected;
+}
+function generate(mode: "exact" | "similar") {
+  const selection = text.value.slice(text.selectionStart, text.selectionEnd);
+  if (!selection) {
+    updateSelection();
+    return;
+  }
+  if (selection.length > 10000) {
+    message("Seleccioná hasta 10 000 unidades UTF-16.", true);
+    return;
+  }
+  const generated = regexFromSelection(selection, mode);
+  if (generated.length > 10000) {
+    message(
+      "La expresión generada supera el límite de 10 000 unidades UTF-16. Seleccioná menos texto.",
+      true,
+    );
+    return;
+  }
+  pattern.value = generated;
+  update();
+}
+exact.addEventListener("click", () => generate("exact"));
+similar.addEventListener("click", () => generate("similar"));
+text.addEventListener("select", updateSelection);
 let worker: Worker | undefined;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let debounce: ReturnType<typeof setTimeout> | undefined;
@@ -124,11 +160,15 @@ function update() {
   }, 200);
 }
 pattern.addEventListener("input", update);
-text.addEventListener("input", update);
+text.addEventListener("input", () => {
+  updateSelection();
+  update();
+});
 text.addEventListener("scroll", scrollHighlight);
 flags.forEach((flag) => flag.addEventListener("change", update));
 clear.addEventListener("click", () => {
   text.value = "";
+  updateSelection();
   update();
   text.focus();
 });
