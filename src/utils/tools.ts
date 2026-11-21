@@ -64,6 +64,11 @@ export const categories: ToolCategory[] = [
         icon: "pin",
         path: "contador-de-caracteres-y-palabras",
       },
+      {
+        name: "Probador de expresiones regulares",
+        icon: "regular_expression",
+        path: "probador-expresiones-regulares",
+      },
       { name: "Conversor Case", icon: "text_fields", path: "conversor-case" },
       {
         name: "Generador UUID/Hash",

@@ -13,6 +13,8 @@ const base64 = document.querySelector<HTMLElement>("[data-base64-view]");
 
 const lorem = document.querySelector<HTMLElement>("[data-lorem-view]");
 
+const regex = document.querySelector<HTMLElement>("[data-regex-view]");
+
 const counter = document.querySelector<HTMLElement>("[data-counter-view]");
 
 const caseView = document.querySelector<HTMLElement>("[data-case-view]");
@@ -30,6 +32,7 @@ const gradient = document.querySelector<HTMLElement>("[data-gradient-view]");
 const color = document.querySelector<HTMLElement>("[data-color-view]");
 
 if (
+  !regex ||
   !color ||
   !gradient ||
   !jwt ||
@@ -65,6 +68,7 @@ const updateView = (): void => {
   const showPassword = hash === "#generador-de-contrasenas-seguras";
   const showUuid = hash === "#generador-de-uuid-hash";
   const showCase = hash === "#conversor-case";
+  const showRegex = hash === "#probador-expresiones-regulares";
   const showCounter = hash === "#contador-de-caracteres-y-palabras";
   const showLorem = hash === "#generador-lorem-ipsum";
   const showBase64 = hash === "#base64-string-encoder";
@@ -78,6 +82,7 @@ const updateView = (): void => {
     showBase64 ||
     showLorem ||
     showCounter ||
+    showRegex ||
     showCase ||
     showUuid ||
     showPassword ||
@@ -93,6 +98,7 @@ const updateView = (): void => {
   slug.hidden = !showSlug;
   base64.hidden = !showBase64;
   lorem.hidden = !showLorem;
+  regex.hidden = !showRegex;
   counter.hidden = !showCounter;
   caseView.hidden = !showCase;
   uuid.hidden = !showUuid;
