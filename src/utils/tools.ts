@@ -117,6 +117,11 @@ export const categories: ToolCategory[] = [
     name: "Color & CSS",
     tools: [
       {
+        name: "Comprobador de contraste",
+        icon: "contrast",
+        path: "comprobador-de-contraste",
+      },
+      {
         name: "CSS Gradient Generator",
         icon: "gradient",
         path: "css-gradient-generator",
