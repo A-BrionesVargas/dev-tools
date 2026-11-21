@@ -1,0 +1,180 @@
+---
+import MaterialIcon from "./MaterialIcon.astro";
+
+interface Props {
+  id: string;
+  label: string;
+  placeholder: string;
+  readonly?: boolean;
+  compact?: boolean;
+  short?: boolean;
+  testId?: string;
+  clearAttribute?:
+    | "data-json-clear"
+    | "data-types-clear"
+    | "data-csv-clear"
+    | "data-url-clear"
+    | "data-inspector-clear"
+    | "data-slug-clear"
+    | "data-base64-clear"
+    | "data-counter-clear"
+    | "data-case-clear"
+    | "data-uuid-clear"
+    | "data-lorem-clear"
+    | "data-bcrypt-clear"
+    | "data-jwt-clear"
+    | "data-color-clear"
+    | "data-password-clear";
+  clearLabel?: string;
+}
+
+const {
+  id,
+  label,
+  placeholder,
+  readonly = false,
+  compact = false,
+  short = false,
+  testId,
+  clearAttribute,
+  clearLabel = "Limpiar entrada y resultado",
+} = Astro.props;
+---
+
+<div class="editor-pane">
+  <label for={id}>{label}</label>
+  <div class:list={["textarea-wrapper", { compact, short }]}>
+    <textarea
+      id={id}
+      data-testid={testId}
+      readonly={readonly}
+      spellcheck="false"
+      placeholder={placeholder}></textarea>
+    <div class="textarea-actions">
+      <button
+        type="button"
+        class="icon-button"
+        data-copy-target={id}
+        aria-label={`Copiar ${label.toLowerCase()}`}
+        title={`Copiar ${label.toLowerCase()}`}
+      >
+        <MaterialIcon name="content_copy" size={19} />
+      </button>
+      {
+        clearAttribute && (
+          <button
+            type="button"
+            class="icon-button"
+            {...{ [clearAttribute]: "" }}
+            aria-label={clearLabel}
+            title={clearLabel}
+          >
+            <MaterialIcon name="delete_outline" size={20} />
+          </button>
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .editor-pane {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  label {
+    color: #dfe2eb;
+    font-weight: 600;
+  }
+  .textarea-wrapper {
+    position: relative;
+    min-width: 0;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 28rem;
+    resize: vertical;
+    padding: 1rem 5.75rem 1rem 1rem;
+    border: 1px solid #464554;
+    border-radius: 0.25rem;
+    background: #0a0e14;
+    color: #dfe2eb;
+    font:
+      0.875rem/1.5 "JetBrains Mono",
+      monospace;
+  }
+  .compact textarea {
+    height: clamp(16rem, calc(100dvh - 25rem), 28rem);
+    min-height: 16rem;
+  }
+  .short textarea {
+    height: 7rem;
+    min-height: 7rem;
+  }
+  .textarea-actions {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    gap: 0.25rem;
+  }
+  .icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: #181c22;
+    color: #c7c4d7;
+  }
+  .icon-button:hover {
+    background: #31353c;
+    color: #dfe2eb;
+  }
+  @media (max-width: 900px) {
+    textarea,
+    .compact textarea {
+      height: 18rem;
+      min-height: 18rem;
+    }
+    .short textarea {
+      height: 7rem;
+      min-height: 7rem;
+    }
+  }
+</style>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy-target]")
+    .forEach((button) => {
+      button.addEventListener("click", async () => {
+        const textarea = document.getElementById(
+          button.dataset.copyTarget ?? "",
+        );
+        const status = button
+          .closest(".editor")
+          ?.querySelector<HTMLElement>("[role='status']");
+        if (
+          !(textarea instanceof HTMLTextAreaElement) ||
+          !textarea.value ||
+          !status
+        )
+          return;
+        try {
+          await navigator.clipboard.writeText(textarea.value);
+          status.textContent = "Contenido copiado";
+          delete status.dataset.error;
+        } catch {
+          status.textContent = "No se pudo copiar el contenido";
+          status.dataset.error = "true";
+        }
+      });
+    });
+</script>

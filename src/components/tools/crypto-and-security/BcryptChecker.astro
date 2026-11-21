@@ -1,0 +1,82 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+---
+
+<section class="tool" aria-labelledby="bcrypt-title">
+  <ToolHeading
+    id="bcrypt-title"
+    category="Cripto & Seguridad"
+    title="Bcrypt Hash Checker"
+    description="Comprobá una contraseña frente a un hash bcrypt en tu dispositivo."
+  />
+  <div class="editor">
+    <label for="bcrypt-password">Contraseña</label><input
+      id="bcrypt-password"
+      type="password"
+      autocomplete="off"
+    /><button type="button" data-bcrypt-run>Verificar</button><p
+      class="status"
+      role="status"
+      aria-live="polite"
+      data-bcrypt-status
+    >
+    </p><EditorTextarea
+      id="bcrypt-hash"
+      clearAttribute="data-bcrypt-clear"
+      clearLabel="Limpiar contraseña y hash"
+      label="Hash bcrypt"
+      placeholder="Pegá el hash bcrypt"
+      compact
+    />
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  label {
+    font-weight: 600;
+  }
+  input {
+    padding: 0.75rem;
+    background: #0a0e14;
+    color: #dfe2eb;
+    border: 1px solid #464554;
+    border-radius: 0.25rem;
+  }
+  button {
+    align-self: flex-start;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  .status {
+    margin: 0;
+    color: #4edea3;
+  }
+  .status[data-error="true"] {
+    color: #ffb4ab;
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+  }
+</style>

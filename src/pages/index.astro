@@ -1,16 +1,74 @@
 ---
+import ColorConverter from "../components/tools/color-and-css/ColorConverter.astro";
+import GradientGenerator from "../components/tools/color-and-css/GradientGenerator.astro";
+import JwtDebugger from "../components/tools/crypto-and-security/JwtDebugger.astro";
+import BcryptChecker from "../components/tools/crypto-and-security/BcryptChecker.astro";
+import PasswordGenerator from "../components/tools/crypto-and-security/PasswordGenerator.astro";
+import UuidHash from "../components/tools/text-and-characters/UuidHash.astro";
+import CaseConverter from "../components/tools/text-and-characters/CaseConverter.astro";
+import TextCounter from "../components/tools/text-and-characters/TextCounter.astro";
+import LoremIpsum from "../components/tools/text-and-characters/LoremIpsum.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Sidebar from "../components/layout/sidebar/Sidebar.astro";
+import PageHeader from "../components/layout/PageHeader.astro";
+import HeroSection from "../components/home/HeroSection.astro";
+import JsonFormatter from "../components/tools/json-and-data/JsonFormatter.astro";
+import JsonToTypes from "../components/tools/json-and-data/JsonToTypes.astro";
+import Base64Encoder from "../components/tools/url-and-web/Base64Encoder.astro";
+import SlugGenerator from "../components/tools/url-and-web/SlugGenerator.astro";
+import UrlInspector from "../components/tools/url-and-web/UrlInspector.astro";
+import UrlEncoder from "../components/tools/url-and-web/UrlEncoder.astro";
+import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Dev-TOOLS</title>
-	</head>
-	<body>
-		<h1>DEV-TOOLS</h1>
-	</body>
-</html>
+<BaseLayout
+  title="DevTOOLS | HOME"
+  description="Herramientas gratuitas para tu flujo de desarrollo."
+>
+  <Sidebar />
+  <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+  <div class="page-content">
+    <PageHeader />
+    <main>
+      <div data-home-view><HeroSection /></div>
+      <div data-json-view hidden><JsonFormatter /></div>
+      <div data-types-view hidden><JsonToTypes /></div>
+      <div data-csv-view hidden><CsvToJson /></div>
+      <div data-url-view hidden><UrlEncoder /></div>
+      <div data-inspector-view hidden><UrlInspector /></div>
+      <div data-slug-view hidden><SlugGenerator /></div>
+      <div data-base64-view hidden><Base64Encoder /></div>
+      <div data-lorem-view hidden><LoremIpsum /></div>
+      <div data-counter-view hidden><TextCounter /></div>
+      <div data-case-view hidden><CaseConverter /></div>
+      <div data-uuid-view hidden><UuidHash /></div>
+      <div data-password-view hidden><PasswordGenerator /></div>
+      <div data-bcrypt-view hidden><BcryptChecker /></div>
+      <div data-jwt-view hidden><JwtDebugger /></div>
+      <div data-gradient-view hidden><GradientGenerator /></div>
+      <div data-color-view hidden><ColorConverter /></div>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../scripts/tools/url-and-web/url-encoder";
+  import "../scripts/tools/url-and-web/url-inspector";
+  import "../scripts/tools/url-and-web/slug-generator";
+  import "../scripts/tools/url-and-web/base64-encoder";
+  import "../scripts/tools/text-and-characters/uuid-hash";
+  import "../scripts/tools/text-and-characters/case-converter";
+  import "../scripts/tools/text-and-characters/text-counter";
+  import "../scripts/tools/text-and-characters/lorem-ipsum";
+  import "../scripts/tools/color-and-css/color-converter";
+  import "../scripts/tools/color-and-css/gradient-generator";
+  import "../scripts/tools/crypto-and-security/jwt-debugger";
+  import "../scripts/tools/crypto-and-security/bcrypt-checker";
+  import "../scripts/tools/crypto-and-security/password-generator";
+  import "../scripts/sidebar";
+  import "../scripts/toolSearch";
+  import "../scripts/viewNavigation";
+  import "../scripts/tools/json-and-data/json-formatter";
+  import "../scripts/tools/json-and-data/json-to-types";
+  import "../scripts/tools/json-and-data/csv-to-json";
+</script>

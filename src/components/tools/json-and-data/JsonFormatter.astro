@@ -1,0 +1,108 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+---
+
+<section class="tool" aria-labelledby="json-title">
+  <ToolHeading
+    id="json-title"
+    category="JSON & Datos"
+    title="JSON Formatter & Validator"
+    description="Formateá, validá o minificá JSON directamente en tu navegador."
+  />
+  <div class="editor">
+    <div class="actions">
+      <button type="button" class="primary" data-json-action="format"
+        >Formatear y validar</button
+      >
+      <button type="button" class="secondary" data-json-action="minify"
+        >Minificar</button
+      >
+    </div>
+    <p class="status" role="status" aria-live="polite" data-json-status></p>
+    <div class="editor-grid">
+      <EditorTextarea
+        id="json-input"
+        label="Entrada JSON"
+        testId="json-input"
+        clearAttribute="data-json-clear"
+        placeholder={'{"nombre": "DevTOOLS"}'}
+      />
+      <EditorTextarea
+        id="json-output"
+        label="Resultado"
+        testId="json-output"
+        readonly
+        placeholder="El resultado aparecerá acá"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+  }
+  .primary {
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  .primary:hover {
+    background: #e1e0ff;
+  }
+  .secondary {
+    background: #31353c;
+    color: #dfe2eb;
+  }
+  .secondary:hover {
+    background: #464554;
+  }
+  .status {
+    min-height: 1.45rem;
+    margin: 0;
+    color: #4edea3;
+    overflow-wrap: anywhere;
+  }
+  .status[data-error="true"] {
+    color: #ffb4ab;
+  }
+  @media (max-width: 900px) {
+    .editor-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+  }
+</style>

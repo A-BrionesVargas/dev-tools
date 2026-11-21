@@ -1,0 +1,20 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+---
+
+<span
+  class="material-symbols-outlined icon"
+  style={`font-size: ${size}px`}
+  aria-hidden="true">{name}</span
+>
+
+<style>
+  .icon {
+    flex-shrink: 0;
+  }
+</style>

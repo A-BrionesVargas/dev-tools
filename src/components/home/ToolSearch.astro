@@ -1,0 +1,58 @@
+---
+import MaterialIcon from "../shared/MaterialIcon.astro";
+
+interface Props {
+  placeholder: string;
+}
+const { placeholder } = Astro.props;
+---
+
+<div class="search">
+  <MaterialIcon name="search" size={24} />
+  <input
+    type="search"
+    data-tool-search
+    autocomplete="off"
+    spellcheck="false"
+    aria-label="Buscar herramientas"
+    {placeholder}
+  />
+  <kbd>Ctrl+K</kbd>
+</div>
+
+<style>
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+    color: #908fa0;
+    box-shadow: 0 12px 25px #0003;
+  }
+  .search:focus-within {
+    outline: 1px solid #c0c1ff;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #dfe2eb;
+    font: inherit;
+  }
+  kbd {
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.25rem;
+    background: #31353c;
+    color: #c7c4d7;
+    font:
+      600 0.6875rem/1rem "JetBrains Mono",
+      monospace;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+</style>

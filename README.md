@@ -20,26 +20,52 @@ This project is built with [Astro](https://astro.build), which makes it possible
 /
 ├── public/
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── home/
+│   │   ├── layout/
+│   │   │   └── sidebar/
+│   │   ├── shared/
+│   │   └── tools/
+│   │       ├── json-and-data/
+│   │       └── shared/
+│   ├── layouts/
+│   ├── pages/
+│   ├── scripts/
+│   │   └── tools/
+│   │       └── json-and-data/
+│   ├── styles/
+│   └── utils/
+│       └── json-and-data/
+├── test/
 └── package.json
 ```
 
-- `src/pages/`: contains the site's pages. Each `.astro` or `.md` file is exposed as a route based on its file name.
 - `public/`: static assets such as images or fonts.
+- `src/components/`: Astro components grouped by their role. Tool components are grouped by category, with shared tool components in `tools/shared/`.
+- `src/layouts/`: reusable page layouts.
+- `src/pages/`: contains the site's pages. Each `.astro` or `.md` file is exposed as a route based on its file name.
+- `src/scripts/`: client-side behavior; tool-specific scripts are grouped by category under `tools/`.
+- `src/styles/`: global and application shell styles.
+- `src/utils/`: shared data and utility functions; tool-specific utilities are grouped by category.
+- `test/`: automated tests for the project's tools and commit message rules.
 
 ## Commands
 
 All commands are run from the root of the project, from a terminal:
 
-| Command                   | Action                                                |
-| :------------------------ | :---------------------------------------------------- |
-| `npm install`             | Installs dependencies                                 |
-| `npm run dev`             | Starts local dev server at `localhost:4321`           |
-| `npm run build`           | Build your production site to `./dist/`               |
-| `npm run preview`         | Preview your build locally, before deploying          |
-| `npm run astro ...`       | Run CLI commands like `astro add`                     |
+| Command             | Action                                       |
+| :------------------ | :------------------------------------------- |
+| `npm install`       | Installs dependencies                        |
+| `npm run dev`       | Starts local dev server at `localhost:4321`  |
+| `npm run build`     | Build your production site to `./dist/`      |
+| `npm run preview`   | Preview your build locally, before deploying |
+| `npm run astro ...` | Run CLI commands like `astro add`            |
 
+## Quality checks and Git hooks
+
+Run `npm install` to install the dependencies and activate Husky. Use `npm run lint`, `npm run format:check`, `npm run format`, and `npm test` to run the checks locally.
+
+Before a commit, Husky checks ESLint and Prettier and enforces a 300-line limit for files checked by ESLint; Markdown and YAML files are excluded from that limit. Commit messages follow Conventional Commits (for example, `feat: add a tool`); standard Git merge messages are allowed. Before a push, the tests, production build, and ESLint must pass.
 
 ## License
 

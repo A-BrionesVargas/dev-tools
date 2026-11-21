@@ -1,0 +1,147 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+---
+
+<section class="tool" aria-labelledby="types-title">
+  <ToolHeading
+    id="types-title"
+    category="JSON & Datos"
+    title="JSON a tipos"
+    description="Generá tipos a partir de JSON directamente en tu navegador."
+  />
+  <div class="editor">
+    <div class="toolbar">
+      <div class="language">
+        <label for="types-language">Lenguaje de destino</label>
+        <select id="types-language"
+          ><option value="typescript">TypeScript</option><option value="python"
+            >Python</option
+          ></select
+        >
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" data-types-convert
+          >Generar tipos</button
+        >
+      </div>
+    </div>
+    <p class="status" role="status" aria-live="polite" data-types-status></p>
+    <div class="editor-grid">
+      <EditorTextarea
+        id="types-input"
+        label="Entrada JSON"
+        clearAttribute="data-types-clear"
+        compact
+        placeholder={'{"nombre": "DevTOOLS"}'}
+      />
+      <EditorTextarea
+        id="types-output"
+        label="Resultado"
+        readonly
+        compact
+        placeholder="El resultado aparecerá acá"
+      />
+    </div>
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem 1rem;
+  }
+  .language {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  label {
+    color: #dfe2eb;
+    font-weight: 600;
+  }
+  select {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #464554;
+    border-radius: 0.25rem;
+    background: #0a0e14;
+    color: #dfe2eb;
+    font:
+      0.875rem/1.5 "JetBrains Mono",
+      monospace;
+  }
+  select {
+    min-width: 12rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+  }
+  .primary {
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  .primary:hover {
+    background: #e1e0ff;
+  }
+  .secondary {
+    background: #31353c;
+    color: #dfe2eb;
+  }
+  .secondary:hover {
+    background: #464554;
+  }
+  .status {
+    min-height: 1.45rem;
+    margin: 0;
+    color: #4edea3;
+    overflow-wrap: anywhere;
+  }
+  .status[data-error="true"] {
+    color: #ffb4ab;
+  }
+  .status:empty {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .editor-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+  }
+</style>
