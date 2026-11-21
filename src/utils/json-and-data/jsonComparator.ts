@@ -1,3 +1,8 @@
+import {
+  JsonNumber,
+  normalizeJsonNumber,
+  parseJsonNumbers,
+} from "./jsonNumbers.ts";
 export type Difference = {
   path: string;
   kind: "Añadido" | "Eliminado" | "Modificado";
@@ -13,12 +18,12 @@ export function compareJson(first: string, second: string): Comparison {
   let left: unknown;
   let right: unknown;
   try {
-    left = JSON.parse(first);
+    left = parseJsonNumbers(first);
   } catch (error) {
     errors.first = error instanceof Error ? error.message : "JSON inválido";
   }
   try {
-    right = JSON.parse(second);
+    right = parseJsonNumbers(second);
   } catch (error) {
     errors.second = error instanceof Error ? error.message : "JSON inválido";
   }
@@ -31,6 +36,21 @@ export function compareJson(first: string, second: string): Comparison {
     const a = item.left;
     const b = item.right;
     if (a === b) continue;
+    if (a instanceof JsonNumber || b instanceof JsonNumber) {
+      if (
+        a instanceof JsonNumber &&
+        b instanceof JsonNumber &&
+        normalizeJsonNumber(a.raw) === normalizeJsonNumber(b.raw)
+      )
+        continue;
+      differences.push({
+        path: item.path,
+        kind: "Modificado",
+        before: a instanceof JsonNumber ? a.toJSON() : a,
+        after: b instanceof JsonNumber ? b.toJSON() : b,
+      });
+      continue;
+    }
     if (Array.isArray(a) && Array.isArray(b)) {
       for (let i = Math.max(a.length, b.length) - 1; i >= 0; i--) {
         const path = `${item.path}[${i}]`;
