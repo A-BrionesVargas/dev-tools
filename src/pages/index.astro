@@ -12,6 +12,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Sidebar from "../components/layout/sidebar/Sidebar.astro";
 import PageHeader from "../components/layout/PageHeader.astro";
 import HeroSection from "../components/home/HeroSection.astro";
+import JsonComparator from "../components/tools/json-and-data/JsonComparator.astro";
 import JsonFormatter from "../components/tools/json-and-data/JsonFormatter.astro";
 import JsonToTypes from "../components/tools/json-and-data/JsonToTypes.astro";
 import Base64Encoder from "../components/tools/url-and-web/Base64Encoder.astro";
@@ -32,6 +33,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
     <main>
       <div data-home-view><HeroSection /></div>
       <div data-json-view hidden><JsonFormatter /></div>
+      <div data-compare-view hidden><JsonComparator /></div>
       <div data-types-view hidden><JsonToTypes /></div>
       <div data-csv-view hidden><CsvToJson /></div>
       <div data-url-view hidden><UrlEncoder /></div>
@@ -68,6 +70,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
   import "../scripts/sidebar";
   import "../scripts/toolSearch";
   import "../scripts/viewNavigation";
+  import "../scripts/tools/json-and-data/json-comparator";
   import "../scripts/tools/json-and-data/json-formatter";
   import "../scripts/tools/json-and-data/json-to-types";
   import "../scripts/tools/json-and-data/csv-to-json";

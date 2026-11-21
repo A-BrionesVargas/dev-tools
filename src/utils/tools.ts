@@ -19,6 +19,11 @@ export const categories: ToolCategory[] = [
         path: "json-formatter-validator",
       },
       {
+        name: "Comparador de JSON",
+        icon: "compare_arrows",
+        path: "comparador-json",
+      },
+      {
         name: "JSON a tipos",
         icon: "code_blocks",
         path: "json-a-tipos",
