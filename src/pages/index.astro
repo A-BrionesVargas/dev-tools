@@ -7,6 +7,7 @@ import PasswordGenerator from "../components/tools/crypto-and-security/PasswordG
 import TextComparator from "../components/tools/text-and-characters/TextComparator.astro";
 import UuidHash from "../components/tools/text-and-characters/UuidHash.astro";
 import CaseConverter from "../components/tools/text-and-characters/CaseConverter.astro";
+import RegexTester from "../components/tools/text-and-characters/RegexTester.astro";
 import TextCounter from "../components/tools/text-and-characters/TextCounter.astro";
 import LoremIpsum from "../components/tools/text-and-characters/LoremIpsum.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -42,6 +43,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
       <div data-slug-view hidden><SlugGenerator /></div>
       <div data-base64-view hidden><Base64Encoder /></div>
       <div data-lorem-view hidden><LoremIpsum /></div>
+      <div data-regex-view hidden><RegexTester /></div>
       <div data-text-compare-view hidden><TextComparator /></div>
       <div data-counter-view hidden><TextCounter /></div>
       <div data-case-view hidden><CaseConverter /></div>
@@ -63,6 +65,7 @@ import CsvToJson from "../components/tools/json-and-data/CsvToJson.astro";
   import "../scripts/tools/text-and-characters/uuid-hash";
   import "../scripts/tools/text-and-characters/case-converter";
   import "../scripts/tools/text-and-characters/text-counter";
+  import "../scripts/tools/text-and-characters/regex-tester";
   import "../scripts/tools/text-and-characters/text-comparator";
   import "../scripts/tools/text-and-characters/lorem-ipsum";
   import "../scripts/tools/color-and-css/color-converter";

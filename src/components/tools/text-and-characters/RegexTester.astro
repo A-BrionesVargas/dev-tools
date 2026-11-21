@@ -1,0 +1,219 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import MaterialIcon from "../../shared/MaterialIcon.astro";
+---
+
+<section class="tool" aria-labelledby="regex-title">
+  <ToolHeading
+    id="regex-title"
+    category="Texto & Caracteres"
+    title="Probador de expresiones regulares"
+    description="Probá expresiones con la sintaxis y el comportamiento de JavaScript. Todo se procesa localmente en tu navegador."
+  />
+  <div class="editor">
+    <label for="regex-pattern">Expresión regular</label>
+    <input
+      id="regex-pattern"
+      type="text"
+      placeholder="Ejemplo: (\w+)"
+      spellcheck="false"
+    />
+    <fieldset>
+      <legend>Banderas compatibles con este navegador</legend>
+      <div class="flags">
+        {
+          [
+            {
+              flag: "d",
+              description: "Incluye índices de captura en JavaScript",
+            },
+            { flag: "g", description: "Busca todas las coincidencias" },
+            { flag: "i", description: "Ignora mayúsculas y minúsculas" },
+            { flag: "m", description: "Trata cada línea como inicio y fin" },
+            {
+              flag: "s",
+              description: "Permite que el punto coincida con saltos de línea",
+            },
+            { flag: "u", description: "Activa el modo Unicode" },
+            { flag: "v", description: "Activa conjuntos Unicode ampliados" },
+            { flag: "y", description: "Busca solo desde la posición actual" },
+          ].map(({ flag, description }) => (
+            <label>
+              <input
+                type="checkbox"
+                value={flag}
+                data-regex-flag
+                checked={flag === "g"}
+              />{" "}
+              <span>
+                <strong>{flag}</strong> — {description}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="flag-note">
+        Las banderas u y v no se pueden combinar. Las banderas no compatibles
+        aparecen desactivadas.
+      </p>
+    </fieldset>
+    <label for="regex-text">Texto de prueba</label>
+    <div class="text-wrapper">
+      <div class="highlight" data-regex-highlight aria-hidden="true"></div>
+      <textarea
+        id="regex-text"
+        placeholder="Escribí el texto de prueba"
+        spellcheck="false"></textarea>
+      <button
+        type="button"
+        class="clear"
+        data-regex-clear
+        aria-label="Limpiar texto"
+        title="Limpiar texto"
+        ><MaterialIcon name="delete_outline" size={20} /></button
+      >
+    </div>
+    <div
+      class="selection-actions"
+      aria-label="Generar expresión desde la selección"
+    >
+      <button type="button" data-regex-exact disabled>Texto exacto</button>
+      <button type="button" data-regex-similar disabled>Patrón similar</button>
+    </div>
+    <p role="status" aria-live="polite" data-regex-status>
+      Ingresá una expresión para comenzar.
+    </p>
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  input[type="text"],
+  textarea {
+    width: 100%;
+    padding: 0.75rem;
+    color: #dfe2eb;
+    background: #10141a;
+    border: 1px solid #777787;
+    border-radius: 0.25rem;
+    font: inherit;
+  }
+  .text-wrapper {
+    position: relative;
+    height: 18rem;
+  }
+  .text-wrapper textarea,
+  .highlight {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1rem 3.5rem 1rem 1rem;
+    border: 1px solid #464554;
+    border-radius: 0.25rem;
+    font:
+      0.875rem/1.5 "JetBrains Mono",
+      monospace;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .text-wrapper textarea {
+    resize: none;
+    background: transparent;
+    color: #dfe2eb;
+    overflow: auto;
+  }
+  .highlight {
+    background: #0a0e14;
+    color: transparent;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .highlight :global(mark) {
+    color: transparent;
+    background: #806a25;
+  }
+  .clear {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: #181c22;
+    color: #c7c4d7;
+  }
+  .clear:hover {
+    background: #31353c;
+    color: #dfe2eb;
+  }
+  .selection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .selection-actions button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  .selection-actions button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .selection-help {
+    color: #c7c4d7;
+  }
+  fieldset {
+    border: 1px solid #777787;
+    border-radius: 0.25rem;
+  }
+  .flags {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.5rem 1rem;
+  }
+  .flags label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  .flag-note {
+    margin-top: 0.75rem;
+    color: #c7c4d7;
+  }
+  p {
+    margin: 0;
+  }
+  [data-regex-status][data-error="true"] {
+    color: #ffb4ab;
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+  }
+</style>
