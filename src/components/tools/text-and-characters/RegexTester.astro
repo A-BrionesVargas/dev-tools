@@ -15,14 +15,29 @@ import MaterialIcon from "../../shared/MaterialIcon.astro";
     <input
       id="regex-pattern"
       type="text"
-      placeholder="Ejemplo: (\\w+)"
+      placeholder="Ejemplo: (\w+)"
       spellcheck="false"
     />
     <fieldset>
       <legend>Banderas compatibles con este navegador</legend>
       <div class="flags">
         {
-          ["d", "g", "i", "m", "s", "u", "v", "y"].map((flag) => (
+          [
+            {
+              flag: "d",
+              description: "Incluye índices de captura en JavaScript",
+            },
+            { flag: "g", description: "Busca todas las coincidencias" },
+            { flag: "i", description: "Ignora mayúsculas y minúsculas" },
+            { flag: "m", description: "Trata cada línea como inicio y fin" },
+            {
+              flag: "s",
+              description: "Permite que el punto coincida con saltos de línea",
+            },
+            { flag: "u", description: "Activa el modo Unicode" },
+            { flag: "v", description: "Activa conjuntos Unicode ampliados" },
+            { flag: "y", description: "Busca solo desde la posición actual" },
+          ].map(({ flag, description }) => (
             <label>
               <input
                 type="checkbox"
@@ -30,18 +45,24 @@ import MaterialIcon from "../../shared/MaterialIcon.astro";
                 data-regex-flag
                 checked={flag === "g"}
               />{" "}
-              {flag}
+              <span>
+                <strong>{flag}</strong> — {description}
+              </span>
             </label>
           ))
         }
       </div>
+      <p class="flag-note">
+        Las banderas u y v no se pueden combinar. Las banderas no compatibles
+        aparecen desactivadas.
+      </p>
     </fieldset>
     <label for="regex-text">Texto de prueba</label>
     <div class="text-wrapper">
       <div class="highlight" data-regex-highlight aria-hidden="true"></div>
       <textarea
         id="regex-text"
-        placeholder="Escrib� el texto de prueba"
+        placeholder="Escribí el texto de prueba"
         spellcheck="false"></textarea>
       <button
         type="button"
@@ -53,7 +74,7 @@ import MaterialIcon from "../../shared/MaterialIcon.astro";
       >
     </div>
     <p role="status" aria-live="polite" data-regex-status>
-      Ingres� una expresi�n para comenzar.
+      Ingresá una expresión para comenzar.
     </p>
   </div>
 </section>
@@ -141,9 +162,18 @@ import MaterialIcon from "../../shared/MaterialIcon.astro";
     border-radius: 0.25rem;
   }
   .flags {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.5rem 1rem;
+  }
+  .flags label {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  .flag-note {
+    margin-top: 0.75rem;
+    color: #c7c4d7;
   }
   p {
     margin: 0;
