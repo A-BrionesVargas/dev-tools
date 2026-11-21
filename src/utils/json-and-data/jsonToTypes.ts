@@ -77,7 +77,13 @@ export function jsonToTypes(
   language: Language,
 ): { ok: true; value: string } | { ok: false; error: string } {
   try {
-    const shape = infer(JSON.parse(input) as unknown);
+    let parsed: unknown = JSON.parse(input);
+    let arrayDepth = 0;
+    while (Array.isArray(parsed) && parsed.length === 1) {
+      arrayDepth++;
+      parsed = parsed[0];
+    }
+    const shape = infer(parsed);
     const declarations: string[] = [];
     let counter = 0;
     function render(node: Shape, depth: number): string {
@@ -114,7 +120,9 @@ export function jsonToTypes(
       );
       return name;
     }
-    const root = render(shape, 0);
+    let root = render(shape, 0);
+    for (let i = 0; i < arrayDepth; i++)
+      root = language === "typescript" ? `Array<${root}>` : `list[${root}]`;
     return {
       ok: true,
       value:

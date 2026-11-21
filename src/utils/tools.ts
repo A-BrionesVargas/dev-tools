@@ -19,6 +19,11 @@ export const categories: ToolCategory[] = [
         path: "json-formatter-validator",
       },
       {
+        name: "Comparador de JSON",
+        icon: "compare_arrows",
+        path: "comparador-json",
+      },
+      {
         name: "JSON a tipos",
         icon: "code_blocks",
         path: "json-a-tipos",
@@ -54,6 +59,11 @@ export const categories: ToolCategory[] = [
   {
     name: "Texto & Caracteres",
     tools: [
+      {
+        name: "Comparador de texto y código",
+        icon: "difference",
+        path: "comparador-texto-codigo",
+      },
       {
         name: "Generador Lorem Ipsum",
         icon: "notes",

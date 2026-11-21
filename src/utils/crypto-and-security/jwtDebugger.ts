@@ -1,3 +1,4 @@
+import { JsonNumber, parseJsonNumbers } from "../json-and-data/jsonNumbers.ts";
 function decodePart(part: string): unknown {
   if (!part || !/^[A-Za-z0-9_-]+$/.test(part) || part.length % 4 === 1)
     throw new Error("El JWT contiene una sección Base64URL inválida.");
@@ -9,7 +10,24 @@ function decodePart(part: string): unknown {
         .padEnd(Math.ceil(part.length / 4) * 4, "="),
     );
     const bytes = Uint8Array.from(raw, (character) => character.charCodeAt(0));
-    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    const parsed = parseJsonNumbers(
+      new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+    );
+    const convert = (value: unknown): unknown => {
+      if (value instanceof JsonNumber) return value.toJSON();
+      if (Array.isArray(value)) return value.map(convert);
+      if (value !== null && typeof value === "object") {
+        for (const [key, item] of Object.entries(value))
+          Object.defineProperty(value, key, {
+            value: convert(item),
+            enumerable: true,
+            writable: true,
+            configurable: true,
+          });
+      }
+      return value;
+    };
+    return convert(parsed);
   } catch {
     throw new Error("El encabezado o el contenido no es JSON UTF-8 válido.");
   }

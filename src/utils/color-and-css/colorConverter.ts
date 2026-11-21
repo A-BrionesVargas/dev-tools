@@ -18,7 +18,7 @@ function parseColor(input: string): Rgb {
     );
   if (hsl) {
     const [h, s, l] = hsl.slice(1).map(Number);
-    if (s <= 100 && l <= 100) {
+    if (Number.isFinite(h) && s <= 100 && l <= 100) {
       const hue = (((h % 360) + 360) % 360) / 30;
       const saturation = s / 100;
       const light = l / 100;
