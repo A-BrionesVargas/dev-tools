@@ -11,7 +11,10 @@ const total = categories.reduce(
 
 <aside id="sidebar" class="sidebar" aria-label="Navegación de herramientas">
   <div class="sidebar-top">
-    <span class="sidebar-title">DevTOOLS</span>
+    <span class="sidebar-title">
+      <img src="/favicon.webp" alt="" width="32" height="32" />
+      DevTOOLS
+    </span>
     <button
       class="sidebar-toggle"
       type="button"
@@ -61,6 +64,11 @@ const total = categories.reduce(
     line-height: 1.5rem;
     letter-spacing: -0.01em;
     font-weight: 700;
+  }
+  .sidebar-top .sidebar-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
   .sidebar-search {
     display: flex;
