@@ -1,3 +1,4 @@
+const dateView = document.querySelector<HTMLElement>("[data-date-view]");
 const textComparator = document.querySelector<HTMLElement>(
   "[data-text-compare-view]",
 );
@@ -38,6 +39,7 @@ const contrast = document.querySelector<HTMLElement>("[data-contrast-view]");
 const color = document.querySelector<HTMLElement>("[data-color-view]");
 
 if (
+  !dateView ||
   !contrast ||
   !regex ||
   !textComparator ||
@@ -66,6 +68,7 @@ const initialTitle = document.title;
 
 const updateView = (moveFocus = false): void => {
   const hash = window.location.hash;
+  const showDate = hash === "#conversor-fechas-timestamps";
   const showTextComparator = hash === "#comparador-texto-codigo";
   const showComparator = hash === "#comparador-json";
   const showJson = hash === "#json-formatter-validator";
@@ -87,6 +90,7 @@ const updateView = (moveFocus = false): void => {
   const showLorem = hash === "#generador-lorem-ipsum";
   const showBase64 = hash === "#base64-string-encoder";
   home.hidden =
+    showDate ||
     showTextComparator ||
     showComparator ||
     showJson ||
@@ -107,6 +111,7 @@ const updateView = (moveFocus = false): void => {
     showGradient ||
     showColor ||
     showContrast;
+  dateView.hidden = !showDate;
   textComparator.hidden = !showTextComparator;
   comparator.hidden = !showComparator;
   json.hidden = !showJson;
