@@ -19,6 +19,11 @@ export const categories: ToolCategory[] = [
         path: "json-formatter-validator",
       },
       {
+        name: "Comparador de JSON",
+        icon: "compare_arrows",
+        path: "comparador-json",
+      },
+      {
         name: "JSON a tipos",
         icon: "code_blocks",
         path: "json-a-tipos",
@@ -55,6 +60,11 @@ export const categories: ToolCategory[] = [
     name: "Texto & Caracteres",
     tools: [
       {
+        name: "Comparador de texto y código",
+        icon: "difference",
+        path: "comparador-texto-codigo",
+      },
+      {
         name: "Generador Lorem Ipsum",
         icon: "notes",
         path: "generador-lorem-ipsum",
@@ -63,6 +73,11 @@ export const categories: ToolCategory[] = [
         name: "Contador de caracteres",
         icon: "pin",
         path: "contador-de-caracteres-y-palabras",
+      },
+      {
+        name: "Probador de expresiones regulares",
+        icon: "regular_expression",
+        path: "probador-expresiones-regulares",
       },
       { name: "Conversor Case", icon: "text_fields", path: "conversor-case" },
       {

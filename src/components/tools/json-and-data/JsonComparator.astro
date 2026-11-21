@@ -1,0 +1,189 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import EditorTextarea from "../../shared/EditorTextarea.astro";
+import MaterialIcon from "../../shared/MaterialIcon.astro";
+---
+
+<section class="tool" aria-labelledby="compare-title">
+  <ToolHeading
+    id="compare-title"
+    category="JSON & Datos"
+    title="Comparador de JSON"
+    description="Compará estructuras y valores localmente en tu navegador. El orden de los arreglos sí importa."
+  />
+  <div class="editor">
+    <div class="actions">
+      <button type="button" class="primary" data-compare-action
+        >Comparar JSON</button
+      >
+    </div>
+    <p class="status" role="status" aria-live="polite" data-compare-status></p>
+    <div class="editor-grid">
+      <EditorTextarea
+        clearAttribute="data-compare-first-clear"
+        clearLabel="Limpiar JSON original"
+        id="compare-first"
+        label="JSON original"
+        compact
+        placeholder={'{"nombre": "DevTOOLS"}'}
+      />
+      <div class="new-pane">
+        <EditorTextarea
+          clearAttribute="data-compare-second-clear"
+          clearLabel="Limpiar JSON nuevo"
+          id="compare-second"
+          label="JSON nuevo"
+          compact
+          placeholder={'{"nombre": "DevTOOLS"}'}
+        />
+        <div
+          class="diff"
+          data-compare-diff
+          hidden
+          aria-label="Diferencias de la comparación"
+          role="region"
+          tabindex="0"
+        >
+          <div class="diff-header">
+            <button
+              type="button"
+              class="copy"
+              data-compare-edit
+              aria-label="Editar JSON nuevo"
+              title="Editar JSON nuevo"
+              ><MaterialIcon name="edit" size={19} /></button
+            >
+            <button
+              type="button"
+              class="copy"
+              data-compare-result-clear
+              aria-label="Limpiar JSON nuevo"
+              title="Limpiar JSON nuevo"
+              ><MaterialIcon name="delete_outline" size={20} /></button
+            >
+            <button
+              type="button"
+              class="copy"
+              data-compare-copy
+              aria-label="Copiar comparación"
+              title="Copiar comparación"
+              ><MaterialIcon name="content_copy" size={19} /></button
+            >
+          </div>
+          <div data-compare-lines></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .tool {
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: #181c22;
+  }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.25rem;
+    font-weight: 600;
+  }
+  .primary {
+    background: #c0c1ff;
+    color: #1000a9;
+  }
+  .primary:hover {
+    background: #e1e0ff;
+  }
+  .new-pane {
+    min-width: 0;
+    position: relative;
+  }
+  .diff {
+    position: absolute;
+    inset: 2.25rem 0 0;
+    overflow: auto;
+    color: #dfe2eb;
+    border: 1px solid #464554;
+    border-radius: 0.25rem;
+    background: #0a0e14;
+  }
+  .diff[hidden] {
+    display: none;
+  }
+  .diff-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 1;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    color: #dfe2eb;
+    font-weight: 600;
+  }
+  .copy {
+    display: flex;
+    padding: 0.35rem;
+    background: #181c22;
+    color: #c7c4d7;
+  }
+  .diff :global(.diff-line) {
+    padding: 0 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font:
+      0.875rem/1.5 "JetBrains Mono",
+      monospace;
+  }
+  .diff :global(.removed) {
+    background: #482326;
+    color: #ffb4ab;
+  }
+  .diff :global(.added) {
+    background: #153c2c;
+    color: #8ee6b7;
+  }
+  .status {
+    margin: 0;
+    color: #4edea3;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .status[data-error="true"] {
+    color: #ffb4ab;
+  }
+  @media (max-width: 900px) {
+    .editor-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .tool {
+      padding: 2rem 1rem;
+    }
+    .editor {
+      padding: 1rem;
+    }
+  }
+</style>

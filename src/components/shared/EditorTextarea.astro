@@ -10,6 +10,8 @@ interface Props {
   short?: boolean;
   testId?: string;
   clearAttribute?:
+    | "data-compare-first-clear"
+    | "data-compare-second-clear"
     | "data-json-clear"
     | "data-types-clear"
     | "data-csv-clear"
@@ -17,6 +19,8 @@ interface Props {
     | "data-inspector-clear"
     | "data-slug-clear"
     | "data-base64-clear"
+    | "data-text-compare-first-clear"
+    | "data-text-compare-second-clear"
     | "data-counter-clear"
     | "data-case-clear"
     | "data-uuid-clear"
