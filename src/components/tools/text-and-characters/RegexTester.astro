@@ -1,5 +1,6 @@
 ---
 import ToolHeading from "../shared/ToolHeading.astro";
+import MaterialIcon from "../../shared/MaterialIcon.astro";
 ---
 
 <section class="tool" aria-labelledby="regex-title">
@@ -36,24 +37,24 @@ import ToolHeading from "../shared/ToolHeading.astro";
       </div>
     </fieldset>
     <label for="regex-text">Texto de prueba</label>
-    <textarea id="regex-text" rows="7" placeholder="Escribí el texto de prueba"
-    ></textarea>
-    <div class="toolbar">
-      <button type="button" data-regex-run>Probar expresión</button><button
+    <div class="text-wrapper">
+      <div class="highlight" data-regex-highlight aria-hidden="true"></div>
+      <textarea
+        id="regex-text"
+        placeholder="Escrib� el texto de prueba"
+        spellcheck="false"></textarea>
+      <button
         type="button"
-        data-regex-clear>Limpiar</button
-      ><button type="button" data-regex-copy disabled>Copiar resultado</button>
+        class="clear"
+        data-regex-clear
+        aria-label="Limpiar texto"
+        title="Limpiar texto"
+        ><MaterialIcon name="delete_outline" size={20} /></button
+      >
     </div>
     <p role="status" aria-live="polite" data-regex-status>
-      Ingresá una expresión y texto para comenzar.
+      Ingres� una expresi�n para comenzar.
     </p>
-    <h2>Coincidencias resaltadas</h2><p>
-      Las posiciones son índices UTF-16 de JavaScript; el final es exclusivo.
-      Las coincidencias vacías se indican con │.
-    </p>
-    <pre data-regex-highlight aria-label="Texto con coincidencias resaltadas">
-    </pre>
-    <h2>Detalles</h2><pre data-regex-results></pre>
   </div>
 </section>
 <style>
@@ -80,49 +81,72 @@ import ToolHeading from "../shared/ToolHeading.astro";
     border-radius: 0.25rem;
     font: inherit;
   }
-  textarea {
-    resize: vertical;
+  .text-wrapper {
+    position: relative;
+    height: 18rem;
+  }
+  .text-wrapper textarea,
+  .highlight {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1rem 3.5rem 1rem 1rem;
+    border: 1px solid #464554;
+    border-radius: 0.25rem;
+    font:
+      0.875rem/1.5 "JetBrains Mono",
+      monospace;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .text-wrapper textarea {
+    resize: none;
+    background: transparent;
+    color: #dfe2eb;
+    overflow: auto;
+  }
+  .highlight {
+    background: #0a0e14;
+    color: transparent;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .highlight :global(mark) {
+    color: transparent;
+    background: #806a25;
+  }
+  .clear {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: #181c22;
+    color: #c7c4d7;
+  }
+  .clear:hover {
+    background: #31353c;
+    color: #dfe2eb;
   }
   fieldset {
     border: 1px solid #777787;
     border-radius: 0.25rem;
   }
-  .flags,
-  .toolbar {
+  .flags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-  button {
-    padding: 0.5rem 0.75rem;
-    border: 0;
-    border-radius: 0.25rem;
-    font-weight: 600;
-    background: #c0c1ff;
-    color: #1000a9;
-  }
-  button:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  p,
-  h2 {
+  p {
     margin: 0;
-  }
-  h2 {
-    font-size: 1rem;
-  }
-  pre {
-    margin: 0;
-    padding: 0.75rem;
-    min-height: 3rem;
-    background: #10141a;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  pre :global(mark) {
-    background: #ffe080;
-    color: #211900;
   }
   [data-regex-status][data-error="true"] {
     color: #ffb4ab;
