@@ -1,4 +1,8 @@
+const textComparator = document.querySelector<HTMLElement>(
+  "[data-text-compare-view]",
+);
 const home = document.querySelector<HTMLElement>("[data-home-view]");
+const comparator = document.querySelector<HTMLElement>("[data-compare-view]");
 const json = document.querySelector<HTMLElement>("[data-json-view]");
 const types = document.querySelector<HTMLElement>("[data-types-view]");
 const csv = document.querySelector<HTMLElement>("[data-csv-view]");
@@ -33,6 +37,7 @@ const color = document.querySelector<HTMLElement>("[data-color-view]");
 
 if (
   !regex ||
+  !textComparator ||
   !color ||
   !gradient ||
   !jwt ||
@@ -44,6 +49,7 @@ if (
   !lorem ||
   !home ||
   !json ||
+  !comparator ||
   !types ||
   !csv ||
   !url ||
@@ -55,6 +61,8 @@ if (
 
 const updateView = (): void => {
   const hash = window.location.hash;
+  const showTextComparator = hash === "#comparador-texto-codigo";
+  const showComparator = hash === "#comparador-json";
   const showJson = hash === "#json-formatter-validator";
   const showTypes = hash === "#json-a-tipos" || hash === "#json-to-typescript";
   const showCsv = hash === "#parser-csv-a-json";
@@ -73,6 +81,8 @@ const updateView = (): void => {
   const showLorem = hash === "#generador-lorem-ipsum";
   const showBase64 = hash === "#base64-string-encoder";
   home.hidden =
+    showTextComparator ||
+    showComparator ||
     showJson ||
     showTypes ||
     showCsv ||
@@ -90,6 +100,8 @@ const updateView = (): void => {
     showJwt ||
     showGradient ||
     showColor;
+  textComparator.hidden = !showTextComparator;
+  comparator.hidden = !showComparator;
   json.hidden = !showJson;
   types.hidden = !showTypes;
   csv.hidden = !showCsv;

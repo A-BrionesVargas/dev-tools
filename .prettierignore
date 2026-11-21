@@ -14,3 +14,5 @@ prettier.config.mjs
 README.md
 tsconfig.json
 .github
+AGENTS.md
+CHANGELOG.md
