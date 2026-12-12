@@ -69,7 +69,7 @@ export function position(i: number) {
 const navigation = "← ↑ ↓ → Home End PgUp PgDn".split(" ");
 const numbers = Array.from("0123456789", (d) => "Num" + d);
 const operators = ["Num+", "Num−", "Num*", "Num/", "Num.", "NumEnter"];
-const symbols = Array.from("!@#$%&*()[]{}^−+");
+const symbols = Array.from("!@#$%&*()[]{}^_+");
 const media = layouts[3].slice(1, 9);
 const lights = [...layouts[3].slice(13, 18), ...layouts[3].slice(25, 30)];
 const connections = ["BT", "BT0", "BT1", "BT2", "BT3", "USB"];
