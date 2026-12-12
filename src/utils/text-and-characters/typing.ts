@@ -133,7 +133,7 @@ const aliases: Record<string, string> = {
   Escape: "Esc",
   Control: "Ctrl",
   Meta: "Win",
-  " ": "Space",
+  " ": " ",
 };
 const numpad: Record<string, string> = {
   Add: "+",
@@ -147,6 +147,22 @@ export function readKey(key: string, code: string, layer: number) {
   if (layer === 1 && code.startsWith("Numpad")) {
     const suffix = code.slice(6);
     return "Num" + (numpad[suffix] ?? suffix);
+  }
+  if (layer === 0) {
+    const physical: Record<string, string> = {
+      Semicolon: ";",
+      Quote: "'",
+      Backquote: "`",
+      Comma: ",",
+      Period: ".",
+      Slash: "/",
+      Backslash: "\\",
+      BracketLeft: "[",
+      BracketRight: "]",
+      Minus: "-",
+      Equal: "=",
+    };
+    if (physical[code]) return physical[code];
   }
   return aliases[key] ?? (layer === 2 && key === "-" ? "−" : key);
 }

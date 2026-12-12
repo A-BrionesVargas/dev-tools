@@ -44,6 +44,11 @@ it("distinguishes keypad signals and resolves shifted legends", () => {
   assert.equal(readKey(",", "NumpadDecimal", 1), "Num.");
   assert.equal(readKey("Enter", "NumpadEnter", 1), "NumEnter");
   assert.equal(readKey("ArrowLeft", "ArrowLeft", 2), "←");
+  assert.equal(readKey(" ", "Space", 0), " ");
+  assert.equal(readKey("'", "Quote", 0), "'");
+  assert.equal(readKey("*", "Quote", 0), "'");
+  assert.equal(readKey(";", "Semicolon", 0), ";");
+  assert.equal(capFor(" ", 0), "Space");
   assert.equal(capFor("@", 0), "2");
   assert.equal(capFor("@", 2), "@");
   assert.equal(capFor("?", 0), "/");
