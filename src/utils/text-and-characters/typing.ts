@@ -149,6 +149,7 @@ export function readKey(key: string, code: string, layer: number) {
     return "Num" + (numpad[suffix] ?? suffix);
   }
   if (layer === 0) {
+    if (code === "Backslash" && key === "|") return "|";
     const physical: Record<string, string> = {
       Semicolon: ";",
       Quote: "'",
