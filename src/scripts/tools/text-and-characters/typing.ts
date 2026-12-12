@@ -243,7 +243,7 @@ window.addEventListener("keydown", (event) => {
       target.closest("aside,header"))
   )
     return;
-  const key = readKey(event.key, event.code, layer);
+  const key = readKey(event.key, event.code, layer, event.shiftKey);
   if (
     event.key.length !== 1 &&
     ![

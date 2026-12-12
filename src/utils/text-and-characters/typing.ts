@@ -143,7 +143,12 @@ const numpad: Record<string, string> = {
   Decimal: ".",
   Enter: "Enter",
 };
-export function readKey(key: string, code: string, layer: number) {
+export function readKey(
+  key: string,
+  code: string,
+  layer: number,
+  shift = false,
+) {
   if (layer === 1 && code.startsWith("Numpad")) {
     const suffix = code.slice(6);
     return "Num" + (numpad[suffix] ?? suffix);
@@ -170,7 +175,11 @@ export function readKey(key: string, code: string, layer: number) {
       Minus: "-",
       Equal: "=",
     };
-    if (physical[code]) return physical[code];
+    if (physical[code]) {
+      const baseKey = physical[code];
+      if (shift && shifted[baseKey]) return shifted[baseKey];
+      return baseKey;
+    }
   }
   return aliases[key] ?? (layer === 2 && key === "-" ? "−" : key);
 }
