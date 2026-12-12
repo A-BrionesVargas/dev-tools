@@ -25,7 +25,7 @@ export const layouts = [
     "Insert " + functions,
     "ScrLk ! Home ↑ End PgUp ( ) ↑ % Menu F12",
     "Caps @ ← ↓ → PgDn $ ← ↓ → Pause PrtSc",
-    "Magic # [ ] { } & * − + Shift Ctrl",
+    "Magic # [ ] { } & * _ + Shift Ctrl",
     "^ Delete Backspace Base Shift Ctrl Alt Space Enter Win Ctrl+Shift+Tab Ctrl+Tab",
   ]
     .join(" ")
@@ -181,7 +181,7 @@ export function readKey(
       return baseKey;
     }
   }
-  return aliases[key] ?? (layer === 2 && key === "-" ? "−" : key);
+  return aliases[key] ?? key;
 }
 export function capFor(key: string, layer: number) {
   if (layer === 0) {
