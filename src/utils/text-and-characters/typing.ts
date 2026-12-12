@@ -154,6 +154,8 @@ export function readKey(key: string, code: string, layer: number) {
     if (code === "Period" && key === ">") return ">";
     if (code === "Semicolon" && key === ":") return ":";
     if (code === "Quote" && key === '"') return '"';
+    if (code === "BracketLeft" && key === "{") return "{";
+    if (code === "BracketRight" && key === "}") return "}";
     const physical: Record<string, string> = {
       Semicolon: ";",
       Quote: "'",
