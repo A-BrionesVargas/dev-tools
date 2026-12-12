@@ -3,6 +3,7 @@ import {
   layouts,
   lessons,
   position,
+  readMagicKey,
   readKey,
   sequence,
   shifted,
@@ -226,7 +227,6 @@ get("#restart").addEventListener("click", () => {
 window.addEventListener("keydown", (event) => {
   if (
     view.hidden ||
-    layer >= 3 ||
     done ||
     event.defaultPrevented ||
     event.ctrlKey ||
@@ -235,6 +235,15 @@ window.addEventListener("keydown", (event) => {
     event.isComposing
   )
     return;
+  if (layer === 3) {
+    const mediaKey = readMagicKey(event.key, event.code);
+    if (mediaKey) {
+      event.preventDefault();
+      if (!event.repeat) attempt(mediaKey);
+    }
+    return;
+  }
+  if (layer >= 4) return;
   const target = event.target;
   if (
     target instanceof HTMLElement &&

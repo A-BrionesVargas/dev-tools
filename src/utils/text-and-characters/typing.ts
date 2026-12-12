@@ -183,6 +183,20 @@ export function readKey(
   }
   return aliases[key] ?? key;
 }
+export function readMagicKey(key: string, code: string) {
+  const mediaCodes: Record<string, string> = {
+    AudioTrackNext: "⏭",
+    MediaTrackNext: "⏭",
+    AudioTrackPrevious: "⏮",
+    MediaTrackPrevious: "⏮",
+    AudioPlay: "⏯",
+    MediaPlayPause: "⏯",
+    AudioVolumeMute: "Mute",
+    AudioVolumeDown: "Vol−",
+    AudioVolumeUp: "Vol+",
+  };
+  return mediaCodes[code] ?? mediaCodes[key] ?? null;
+}
 export function capFor(key: string, layer: number) {
   if (layer === 0) {
     if (key === " ") return "Space";

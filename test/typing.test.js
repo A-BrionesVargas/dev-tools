@@ -7,6 +7,7 @@ import {
   position,
   capFor,
   readKey,
+  readMagicKey,
 } from "../src/utils/text-and-characters/typing.ts";
 
 it("maps every exercise to the selected Go60 layer", () => {
@@ -58,6 +59,9 @@ it("distinguishes keypad signals and resolves shifted legends", () => {
   assert.equal(readKey("_", "Minus", 0, true), "_");
   assert.equal(readKey("+", "Equal", 0, true), "+");
   assert.equal(readKey("?", "Slash", 0, true), "?");
+  assert.equal(readMagicKey("AudioVolumeUp", "AudioVolumeUp"), "Vol+");
+  assert.equal(readMagicKey("MediaTrackNext", "MediaTrackNext"), "⏭");
+  assert.equal(readMagicKey("a", "KeyA"), null);
   assert.equal(capFor("<", 0), ",");
   assert.equal(capFor(">", 0), ".");
   assert.equal(capFor(":", 0), ";");
