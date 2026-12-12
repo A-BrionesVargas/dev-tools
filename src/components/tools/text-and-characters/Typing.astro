@@ -1,0 +1,87 @@
+---
+import ToolHeading from "../shared/ToolHeading.astro";
+import MaterialIcon from "../../shared/MaterialIcon.astro";
+import "../../../styles/typing.css";
+---
+
+<section class="typing" aria-labelledby="typing-title">
+  <ToolHeading
+    id="typing-title"
+    category="Texto & Caracteres"
+    title="Mecanografía Go60"
+    description="Practicá por capas con la distribución de fábrica del MoErgo Go60."
+  />
+  <div class="layers" role="group" aria-label="Capa">
+    {
+      ["Base", "Keypad", "Symbol", "Magic", "Factory"].map((name, index) => (
+        <button type="button" aria-pressed={index === 0}>
+          <b>{index}</b>
+          {name}
+        </button>
+      ))
+    }
+  </div>
+  <div class="settings">
+    <label>Nivel<select id="lesson"></select></label>
+    <label
+      >Prueba<select id="mode">
+        <option value="0">Práctica guiada</option>
+        <option value="30">Velocidad · 30 s</option>
+        <option value="60">Velocidad · 60 s</option>
+      </select></label
+    >
+    <button type="button" id="restart"
+      ><MaterialIcon name="refresh" />Reiniciar</button
+    >
+  </div>
+  <div class="workbench">
+    <div class="metrics">
+      <strong id="count"></strong>
+      <span><MaterialIcon name="timer" size={18} /><b id="time"></b></span>
+      <span>Precisión <b id="accuracy"></b></span>
+      <span title="Pulsaciones correctas por minuto"
+        ><b id="rate"></b> puls/min</span
+      >
+    </div>
+    <progress aria-label="Progreso"></progress>
+    <div
+      id="practice"
+      tabindex="0"
+      role="group"
+      aria-label="Zona de práctica"
+      aria-describedby="hint"
+    >
+      <div id="prompt"></div>
+      <div id="hint" role="status"></div>
+    </div>
+    <div class="keyboard-wrap">
+      <div class="keyboard">
+        {
+          ["Scroll", "Move"].map((name) => (
+            <div class="pad">
+              {name}
+              <svg
+                viewBox="0 0 20 28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <>
+                  <rect x="2" y="2" width="16" height="24" rx="8" />
+                  <path d="M2 13h16M10 2v11" />
+                </>
+              </svg>
+              <span>◴</span>
+            </div>
+          ))
+        }
+        <div id="caps"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span>Siguiente</span><span>Acierto</span><span>Error</span>
+    </div>
+  </div>
+  <p id="layer-note"></p>
+</section>
