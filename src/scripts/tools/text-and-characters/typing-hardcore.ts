@@ -64,7 +64,7 @@ function reset() {
   editor.setSelectionRange(0, 0);
   next.hidden = true;
   check.disabled = false;
-  status.textContent = "Empezá a editar para iniciar el cronómetro.";
+  status.textContent = "";
   updateStats();
 }
 
@@ -97,7 +97,7 @@ editor.addEventListener("input", (event) => {
     if (event.inputType === "historyUndo") undone = true;
     if (event.inputType === "insertFromPaste") pasted = true;
   }
-  status.textContent = "Editando documento.";
+  status.textContent = "";
   updateStats();
 });
 editor.addEventListener("copy", () => {
@@ -140,7 +140,7 @@ check.addEventListener("click", () => {
   editor.readOnly = true;
   check.disabled = true;
   next.hidden = Number(select.value) === hardcoreLessons.length - 1;
-  status.textContent = "¡Desafío completado!";
+  status.textContent = "";
 });
 next.addEventListener("click", () => {
   select.value = String(
