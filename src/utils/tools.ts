@@ -91,6 +91,11 @@ export const categories: ToolCategory[] = [
       },
       { name: "Conversor Case", icon: "text_fields", path: "conversor-case" },
       {
+        name: "Mecanografía Go60",
+        icon: "keyboard",
+        path: "mecanografia-go60",
+      },
+      {
         name: "Generador UUID/Hash",
         icon: "fingerprint",
         path: "generador-de-uuid-hash",
