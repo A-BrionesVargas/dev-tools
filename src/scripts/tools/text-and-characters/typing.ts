@@ -2,13 +2,17 @@ import {
   capFor,
   layouts,
   lessons,
-  position,
   readMagicKey,
   readKey,
   sequence,
-  shifted,
 } from "../../../utils/text-and-characters/typing";
 import "./typing-hardcore";
+import { renderBoard } from "./typing-board";
+import {
+  randomLessons,
+  randomTargets,
+  type RandomTarget,
+} from "../../../utils/text-and-characters/random-practice";
 
 const view = document.querySelector<HTMLElement>("[data-typing-view]")!;
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
@@ -29,6 +33,8 @@ const notes = [
   "Simulación de Factory. Localizá las posiciones numeradas en pantalla. Este ejercicio no diagnostica los interruptores.",
 ];
 let layer = 0;
+let boardLayer = 0;
+let mixedTargets: RandomTarget[] = [];
 let targets: string[] = [];
 let correct = 0,
   errors = 0,
@@ -40,49 +46,8 @@ let flash: number;
 let buttons: HTMLElement[] = [];
 
 function drawBoard() {
-  buttons = layouts[layer].map((key, i) => {
-    const interactive = layer >= 3 && key !== "·";
-    const el = document.createElement(interactive ? "button" : "div");
-    const { x, y, angle } = position(i);
-    el.style.setProperty("--x", String(x));
-    el.style.setProperty("--y", String(y));
-    el.style.rotate = angle + "deg";
-    el.className = "cap";
-    if (i % 12 >= 6) el.classList.add("right");
-    if (key === "·") el.classList.add("empty");
-    else {
-      if (
-        ["Magic", "Keypad", "Symbol", "Base", "Enter", "Factory"].includes(
-          key,
-        ) ||
-        (layer === 3 && i >= 12 && !key.startsWith("BT"))
-      )
-        el.classList.add("system");
-      if (key.length >= 3) el.classList.add("compact");
-      if (key.length >= 7) el.classList.add("long");
-      const upper =
-        layer === 0
-          ? shifted[key]
-          : layer === 1 && key === "="
-            ? "+"
-            : layer === 2 && ["[", "]"].includes(key)
-              ? shifted[key]
-              : null;
-      if (upper || key === "Enter") {
-        const small = document.createElement("small");
-        small.textContent = upper ?? "AltGr";
-        el.append(small);
-      }
-      el.append(
-        key.length === 1 ? key.toUpperCase() : key.replace("Num", "Num "),
-      );
-      if (interactive) el.addEventListener("click", () => attempt(key));
-    }
-    return el;
-  });
-  caps.replaceChildren(...buttons);
+  buttons = renderBoard(boardLayer, caps, attempt);
 }
-
 function stats(elapsed: number) {
   get("#count").textContent = duration
     ? correct + (correct === 1 ? " acierto" : " aciertos")
@@ -122,7 +87,8 @@ function tick() {
 function guide() {
   const next = targets[correct];
   const start = Math.max(0, correct - 1);
-  const size = layer >= 3 ? 3 : layer !== 0 ? 5 : 12;
+  const size =
+    layer === 6 ? 1 : boardLayer >= 3 ? 3 : boardLayer !== 0 ? 5 : 12;
   prompt.replaceChildren(
     ...targets.slice(start, start + size).map((key, i) => {
       const span = document.createElement("span");
@@ -132,16 +98,16 @@ function guide() {
       return span;
     }),
   );
-  const cap = capFor(next, layer);
+  const cap = capFor(next, boardLayer);
   buttons.forEach((el, i) => {
-    const key = layouts[layer][i];
+    const key = layouts[boardLayer][i];
     el.classList.toggle(
       "target",
       key === cap || (key === "Shift" && next !== cap && next !== " "),
     );
   });
   hint.textContent =
-    layer >= 3
+    boardLayer >= 3
       ? "Seleccioná la tecla indicada en el teclado virtual."
       : started === null
         ? "Empezá a escribir para iniciar la prueba."
@@ -159,11 +125,18 @@ function reset() {
   done = false;
   correct = errors = 0;
   duration = Number(mode.value);
-  const pool = lessons[layer][lesson.selectedIndex][1];
-  targets = sequence(
-    pool,
-    layer === 4 ? pool.length : Math.max(24, pool.length),
-  );
+  if (layer === 6) {
+    mixedTargets = randomTargets(lesson.selectedIndex, 32);
+    targets = mixedTargets.map((target) => target.key);
+    boardLayer = mixedTargets[0].layer;
+  } else {
+    boardLayer = layer;
+    const pool = lessons[layer][lesson.selectedIndex][1];
+    targets = sequence(
+      pool,
+      layer === 4 ? pool.length : Math.max(24, pool.length),
+    );
+  }
   drawBoard();
   guide();
   tick();
@@ -178,11 +151,11 @@ function attempt(key: string) {
   tick();
   if (done) return;
   const hit = key === targets[correct];
-  const cap = capFor(key, layer);
+  const cap = capFor(key, boardLayer);
   window.clearTimeout(flash);
   buttons.forEach((el, i) => {
     el.classList.remove("hit", "error");
-    if (layouts[layer][i] === cap) el.classList.add(hit ? "hit" : "error");
+    if (layouts[boardLayer][i] === cap) el.classList.add(hit ? "hit" : "error");
   });
   flash = window.setTimeout(
     () => buttons.forEach((el) => el.classList.remove("hit", "error")),
@@ -190,8 +163,23 @@ function attempt(key: string) {
   );
   if (hit) {
     correct++;
-    if (duration && targets.length - correct < 12)
-      targets.push(...sequence(lessons[layer][lesson.selectedIndex][1], 32));
+    if (duration && targets.length - correct < 12) {
+      if (layer === 6) {
+        const extra = randomTargets(lesson.selectedIndex, 32);
+        mixedTargets.push(...extra);
+        targets.push(...extra.map((target) => target.key));
+      } else {
+        targets.push(...sequence(lessons[layer][lesson.selectedIndex][1], 32));
+      }
+    }
+    if (
+      layer === 6 &&
+      correct < targets.length &&
+      boardLayer !== mixedTargets[correct].layer
+    ) {
+      boardLayer = mixedTargets[correct].layer;
+      drawBoard();
+    }
     if (correct < targets.length) guide();
   } else {
     errors++;
@@ -213,6 +201,15 @@ function selectLayer(index: number) {
     window.clearInterval(timer);
     window.clearTimeout(flash);
     view.dispatchEvent(new Event("hardcore-open"));
+    return;
+  }
+  if (index === 6) {
+    lesson.replaceChildren(
+      ...randomLessons.map((entry, i) => new Option(entry.title, String(i))),
+    );
+    get("#layer-note").textContent =
+      "Elegí una categoría o todas las capas. Magic permite seleccionar controles en pantalla.";
+    reset();
     return;
   }
   lesson.replaceChildren(
@@ -244,7 +241,7 @@ window.addEventListener("keydown", (event) => {
     event.isComposing
   )
     return;
-  if (layer === 3) {
+  if (boardLayer === 3 && layer !== 5) {
     const mediaKey = readMagicKey(event.key, event.code);
     if (mediaKey) {
       event.preventDefault();
@@ -252,7 +249,7 @@ window.addEventListener("keydown", (event) => {
     }
     return;
   }
-  if (layer >= 4) return;
+  if (layer === 5 || boardLayer >= 4) return;
   const target = event.target;
   if (
     target instanceof HTMLElement &&
@@ -261,7 +258,7 @@ window.addEventListener("keydown", (event) => {
       target.closest("aside,header"))
   )
     return;
-  const key = readKey(event.key, event.code, layer, event.shiftKey);
+  const key = readKey(event.key, event.code, boardLayer, event.shiftKey);
   if (
     event.key.length !== 1 &&
     ![
