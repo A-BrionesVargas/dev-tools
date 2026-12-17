@@ -5,6 +5,11 @@ All notable versions of this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and versioning follows [SemVer](https://semver.org/).
 
+## [v0.3.0] - 2026-12-17
+
+### Features
+- agregar práctica de mecanografía Go60 (#13)
+
 ## [v0.2.0] - 2026-11-29
 
 ### Features
