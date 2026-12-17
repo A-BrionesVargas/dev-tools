@@ -23,6 +23,7 @@ const regex = document.querySelector<HTMLElement>("[data-regex-view]");
 const counter = document.querySelector<HTMLElement>("[data-counter-view]");
 
 const caseView = document.querySelector<HTMLElement>("[data-case-view]");
+const typing = document.querySelector<HTMLElement>("[data-typing-view]");
 
 const uuid = document.querySelector<HTMLElement>("[data-uuid-view]");
 
@@ -50,6 +51,7 @@ if (
   !password ||
   !uuid ||
   !caseView ||
+  !typing ||
   !counter ||
   !lorem ||
   !home ||
@@ -85,6 +87,7 @@ const updateView = (moveFocus = false): void => {
   const showPassword = hash === "#generador-de-contrasenas-seguras";
   const showUuid = hash === "#generador-de-uuid-hash";
   const showCase = hash === "#conversor-case";
+  const showTyping = hash === "#mecanografia-go60";
   const showRegex = hash === "#probador-expresiones-regulares";
   const showCounter = hash === "#contador-de-caracteres-y-palabras";
   const showLorem = hash === "#generador-lorem-ipsum";
@@ -104,6 +107,7 @@ const updateView = (moveFocus = false): void => {
     showCounter ||
     showRegex ||
     showCase ||
+    showTyping ||
     showUuid ||
     showPassword ||
     showBcrypt ||
@@ -125,6 +129,7 @@ const updateView = (moveFocus = false): void => {
   regex.hidden = !showRegex;
   counter.hidden = !showCounter;
   caseView.hidden = !showCase;
+  typing.hidden = !showTyping;
   uuid.hidden = !showUuid;
   password.hidden = !showPassword;
   bcrypt.hidden = !showBcrypt;
