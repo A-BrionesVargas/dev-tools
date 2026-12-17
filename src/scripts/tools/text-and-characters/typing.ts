@@ -8,6 +8,7 @@ import {
   sequence,
   shifted,
 } from "../../../utils/text-and-characters/typing";
+import "./typing-hardcore";
 
 const view = document.querySelector<HTMLElement>("[data-typing-view]")!;
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
@@ -206,6 +207,14 @@ function selectLayer(index: number) {
   layers.forEach((el, i) =>
     el.setAttribute("aria-pressed", String(i === layer)),
   );
+  get("#standard-practice").hidden = index === 5;
+  get("#hardcore").hidden = index !== 5;
+  if (index === 5) {
+    window.clearInterval(timer);
+    window.clearTimeout(flash);
+    view.dispatchEvent(new Event("hardcore-open"));
+    return;
+  }
   lesson.replaceChildren(
     ...lessons[layer].map(
       ([name], i) => new Option(i + 1 + " · " + name, String(i)),

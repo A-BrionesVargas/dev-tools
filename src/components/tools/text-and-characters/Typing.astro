@@ -13,75 +13,119 @@ import "../../../styles/typing.css";
   />
   <div class="layers" role="group" aria-label="Capa">
     {
-      ["Base", "Keypad", "Symbol", "Magic", "Factory"].map((name, index) => (
-        <button type="button" aria-pressed={index === 0}>
-          <b>{index}</b>
-          {name}
-        </button>
-      ))
+      ["Base", "Keypad", "Symbol", "Magic", "Factory", "Hardcore"].map(
+        (name, index) => (
+          <button type="button" aria-pressed={index === 0}>
+            <b>{index}</b>
+            {name}
+          </button>
+        ),
+      )
     }
   </div>
-  <div class="settings">
-    <label>Nivel<select id="lesson"></select></label>
-    <label
-      >Prueba<select id="mode">
-        <option value="0">Práctica guiada</option>
-        <option value="30">Velocidad · 30 s</option>
-        <option value="60">Velocidad · 60 s</option>
-      </select></label
-    >
-    <button type="button" id="restart"
-      ><MaterialIcon name="refresh" />Reiniciar</button
-    >
-  </div>
-  <div class="workbench">
-    <div class="metrics">
-      <strong id="count"></strong>
-      <span><MaterialIcon name="timer" size={18} /><b id="time"></b></span>
-      <span>Precisión <b id="accuracy"></b></span>
-      <span title="Pulsaciones correctas por minuto"
-        ><b id="rate"></b> puls/min</span
+  <div id="standard-practice">
+    <div class="settings">
+      <label>Nivel<select id="lesson"></select></label>
+      <label
+        >Prueba<select id="mode">
+          <option value="0">Práctica guiada</option>
+          <option value="30">Velocidad · 30 s</option>
+          <option value="60">Velocidad · 60 s</option>
+        </select></label
+      >
+      <button type="button" id="restart"
+        ><MaterialIcon name="refresh" />Reiniciar</button
       >
     </div>
-    <progress aria-label="Progreso"></progress>
-    <div
-      id="practice"
-      tabindex="0"
-      role="group"
-      aria-label="Zona de práctica"
-      aria-describedby="hint"
-    >
-      <div id="prompt"></div>
-      <div id="hint" role="status"></div>
-    </div>
-    <div class="keyboard-wrap">
-      <div class="keyboard">
-        {
-          ["Scroll", "Move"].map((name) => (
-            <div class="pad">
-              {name}
-              <svg
-                viewBox="0 0 20 28"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                aria-hidden="true"
-              >
-                <>
-                  <rect x="2" y="2" width="16" height="24" rx="8" />
-                  <path d="M2 13h16M10 2v11" />
-                </>
-              </svg>
-              <span>◴</span>
-            </div>
-          ))
-        }
-        <div id="caps"></div>
+    <div class="workbench">
+      <div class="metrics">
+        <strong id="count"></strong>
+        <span><MaterialIcon name="timer" size={18} /><b id="time"></b></span>
+        <span>Precisión <b id="accuracy"></b></span>
+        <span title="Pulsaciones correctas por minuto"
+          ><b id="rate"></b> puls/min</span
+        >
+      </div>
+      <progress aria-label="Progreso"></progress>
+      <div
+        id="practice"
+        tabindex="0"
+        role="group"
+        aria-label="Zona de práctica"
+        aria-describedby="hint"
+      >
+        <div id="prompt"></div>
+        <div id="hint" role="status"></div>
+      </div>
+      <div class="keyboard-wrap">
+        <div class="keyboard">
+          {
+            ["Scroll", "Move"].map((name) => (
+              <div class="pad">
+                {name}
+                <svg
+                  viewBox="0 0 20 28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                >
+                  <>
+                    <rect x="2" y="2" width="16" height="24" rx="8" />
+                    <path d="M2 13h16M10 2v11" />
+                  </>
+                </svg>
+                <span>◴</span>
+              </div>
+            ))
+          }
+          <div id="caps"></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span>Siguiente</span><span>Acierto</span><span>Error</span>
       </div>
     </div>
-    <div class="legend">
-      <span>Siguiente</span><span>Acierto</span><span>Error</span>
-    </div>
+    <p id="layer-note"></p>
   </div>
-  <p id="layer-note"></p>
+  <div id="hardcore" hidden>
+    <div class="hardcore-heading">
+      <div>
+        <p class="hardcore-kicker">Laboratorio de edición</p>
+        <h2>Hardcore</h2>
+        <p>Combiná escritura, símbolos y navegación sobre un documento real.</p>
+      </div>
+      <button type="button" id="hardcore-reset"
+        ><MaterialIcon name="refresh" />Reiniciar</button
+      >
+    </div>
+    <label class="hardcore-select"
+      >Desafío <select id="hardcore-lesson"></select></label
+    >
+    <div class="hardcore-task">
+      <h3 id="hardcore-title"></h3>
+      <ol id="hardcore-steps"></ol>
+    </div>
+    <div class="hardcore-stats" aria-live="off">
+      <span>Tiempo <b id="hardcore-time">0:00</b></span>
+      <span>Velocidad <b id="hardcore-rate">—</b></span>
+      <span>Cursor <b id="hardcore-cursor">1:1</b></span>
+    </div>
+    <div class="hardcore-docs">
+      <div><h3>Resultado esperado</h3><pre id="hardcore-goal"></pre></div>
+      <div>
+        <label for="hardcore-editor">Tu documento</label>
+        <textarea
+          id="hardcore-editor"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"></textarea>
+      </div>
+    </div>
+    <div class="hardcore-actions">
+      <button type="button" id="hardcore-check">Comprobar resultado</button>
+      <button type="button" id="hardcore-next" hidden>Siguiente desafío</button>
+    </div>
+    <p id="hardcore-status" role="status"></p>
+  </div>
 </section>
